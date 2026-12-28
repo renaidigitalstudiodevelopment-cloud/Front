@@ -1,0 +1,79 @@
+/* RENAI GVTL Identity Studio V1.3.6
+   Adaptive live-card preview.
+   The preview is sized from its own available box, not from browser zoom
+   or a device-specific viewport width. Print dimensions remain unchanged. */
+
+@media (max-width: 899px) {
+  /* The stage is the measurement container for its card. */
+  .layout > .preview {
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .stage {
+    container-type: size !important;
+    display: flex !important;
+    flex: 1 1 0% !important;
+    width: 100% !important;
+    height: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 3px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Horizontal PVC card: fixed physical ratio, fitted to BOTH stage axes.
+     158.5cqh = stage height multiplied by the CR80 width/height ratio. */
+  .stage > .card:not(.card-vertical) {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: min(100cqw, 158.5cqh) !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 100cqw !important;
+    max-height: 100cqh !important;
+    aspect-ratio: 85.6 / 53.98 !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+  }
+
+  /* Vertical card uses the inverse CR80 ratio. */
+  .stage > .card.card-vertical {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: min(100cqw, 63.06cqh) !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 100cqw !important;
+    max-height: 100cqh !important;
+    aspect-ratio: 53.98 / 85.6 !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+  }
+
+  /* Avoid viewport-based sizing leaking into card typography. */
+  .stage > .card {
+    container-type: inline-size !important;
+    overflow: hidden !important;
+  }
+}
+
+/* On desktop, preserve the existing workspace sizing while enforcing
+   the physical card ratio in the live preview only. */
+@media (min-width: 900px) {
+  .stage > .card:not(.card-vertical) {
+    height: auto;
+    aspect-ratio: 85.6 / 53.98;
+  }
+  .stage > .card.card-vertical {
+    height: auto;
+    aspect-ratio: 53.98 / 85.6;
+  }
+}

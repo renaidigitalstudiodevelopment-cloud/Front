@@ -1,0 +1,34 @@
+/* RENAI GVTL Identity Studio V1.3 — restrained dark/cyan interface */
+:root{--v13-bg:#080d18;--v13-panel:#101b2a;--v13-line:#20384b;--v13-cyan:#56d9f2;--v13-blue:#348cff}
+body.renai-v13-home{padding-bottom:100px;background:radial-gradient(ellipse at 78% -8%,#123b59 0,transparent 38%),#080d18}
+.brand-link{color:inherit;text-decoration:none}.brand-link>span:last-child{display:grid;gap:4px}
+.renai-v13-home .hero{position:relative;overflow:hidden;border-color:#244b68;background:linear-gradient(130deg,rgba(15,37,57,.98),rgba(10,18,31,.98));box-shadow:0 18px 55px #0005}
+.renai-v13-home .hero:after{content:"";position:absolute;width:230px;height:230px;right:-100px;top:-120px;border:1px solid #43c9ed35;border-radius:50%;box-shadow:0 0 0 25px #43c9ed0a,0 0 0 55px #43c9ed08;pointer-events:none}
+.renai-v13-home .hero h1{letter-spacing:-.045em;line-height:1.04}.renai-v13-home .hero h1 span{color:#72dff4}
+.renai-v13-home .hero-tagline{margin:15px 0 4px;color:#dff7ff;font-size:clamp(17px,3vw,22px);font-weight:650}
+.renai-v13-home .hero p{max-width:620px}.renai-v13-home .btn{background:linear-gradient(135deg,#42d8ec,#2389d6);color:#061421;box-shadow:0 5px 18px #168fc533}
+.renai-v13-home .btn.secondary{background:#132638;color:#d8eff9;border-color:#31536a;box-shadow:none}
+.home-section{margin-top:26px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 12px}.section-heading h2{margin:5px 0 0;color:#e8f5fc;font-size:20px}
+.renai-v13-home .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.renai-v13-home .tile{position:relative;min-height:112px;background:linear-gradient(145deg,#111f30,#0d1724);border-color:#1e3b51;transition:border-color .18s,transform .18s}
+.renai-v13-home .tile:active{transform:scale(.985)}.renai-v13-home .tile strong{color:#8ce8f7;margin:8px 0 4px}.renai-v13-home .tile small{display:block}.tile-index{font-size:10px;letter-spacing:.16em;color:#5c91aa;font-weight:800}
+.text-link{font-size:12px;color:#75dff3;text-decoration:none;white-space:nowrap}
+.recent-list{display:grid;gap:8px}.recent-item,.recent-empty{border:1px solid #20394c;border-radius:13px;background:#0f1b29;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.recent-item strong{display:block;font-size:13px;color:#e8f7fc}.recent-item small{display:block;margin-top:5px;color:#8da7b8;font-size:11px}.recent-item a{color:#6ddcf1;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap}.recent-empty{color:#a9bdc9;font-size:12px;line-height:1.5}
+.renai-v13-home .foot{padding-bottom:8px}
+.renai-project-backhome{margin-left:auto;color:#81dff2;text-decoration:none;font-size:12px;font-weight:750;white-space:nowrap}
+.renai-project-shell{padding-bottom:30px}.renai-project-hero h1{color:#eef8ff}.renai-project-actions button{min-height:44px}
+.renai-editor-projectbar{position:sticky;top:5px;z-index:100;backdrop-filter:blur(14px)}
+.renai-back-projects{min-height:40px;display:inline-flex;align-items:center;padding:0 8px}
+#renaiSaveNow{min-height:42px}
+body:has(.renai-editor-projectbar){padding-bottom:20px}
+.renai-editor-projectbar~.layout .editor-nav{position:sticky;top:72px}
+@media(max-width:600px){
+ body.renai-v13-home{padding:14px 12px calc(88px + env(safe-area-inset-bottom))}
+ .renai-v13-home .top{margin-bottom:14px}.renai-v13-home .hero{padding:20px 17px;border-radius:16px}
+ .renai-v13-home .grid{grid-template-columns:1fr 1fr;gap:8px}.renai-v13-home .tile{padding:12px;min-height:108px}
+ .renai-v13-home .tile strong{font-size:13px}.renai-v13-home .tile small{font-size:10px}
+ .section-heading h2{font-size:18px}.recent-item{padding:12px}
+ .renai-project-backhome{font-size:10px}.renai-project-header{gap:8px}
+ .renai-editor-projectbar{gap:7px;padding:7px 9px}.renai-back-projects{font-size:11px}
+ .renai-editor-project-meta strong{font-size:12px}#renaiSaveNow{font-size:10px;padding:7px 10px}
+}

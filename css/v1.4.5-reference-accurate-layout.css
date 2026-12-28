@@ -1,0 +1,70 @@
+/* RENAI V1.4.5 — reference-accurate CR80 layout.
+   Card-relative cqw values follow the user's 85.60 x 53.98 mm front/back references.
+   This layer intentionally supersedes the old [data-v14] exclusions: editor metadata
+   must not silently disable the readable baseline. Manual drag/translate remains intact. */
+:root{--renai-cr80-w:85.60mm;--renai-cr80-h:53.98mm;--renai-cr80-ratio:85.60 / 53.98}
+.stage>.card:not(.card-vertical){aspect-ratio:85.60 / 53.98!important;container-type:inline-size!important;box-sizing:border-box!important;overflow:hidden!important;}
+/* FRONT: compact brand header, dominant portrait + identity, readable footer. */
+#frontCard:not(.card-vertical){padding:3.1cqw 3.0cqw 3.0cqw!important;display:flex!important;flex-direction:column!important;}
+#frontCard:not(.card-vertical) .card-head{height:19%!important;min-height:0!important;flex:0 0 19%!important;gap:2.0cqw!important;padding:0 0 1.7cqw!important;align-items:center!important;}
+#frontCard:not(.card-vertical) .logo,#frontCard:not(.card-vertical) .logo-fallback{width:11.2cqw!important;height:11.2cqw!important;min-width:11.2cqw!important;max-width:11.2cqw!important;flex:0 0 11.2cqw!important;padding:.6cqw!important;object-fit:contain!important;font-size:4.0cqw!important;box-sizing:border-box!important;}
+#frontCard:not(.card-vertical) .company{min-width:0!important;flex:1 1 auto!important;}
+#frontCard:not(.card-vertical) .company strong{font-size:3.45cqw!important;line-height:1.04!important;letter-spacing:.035em!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+#frontCard:not(.card-vertical) .company span{font-size:2.05cqw!important;line-height:1.1!important;letter-spacing:.08em!important;}
+#frontCard:not(.card-vertical) .company-line{font-size:1.45cqw!important;line-height:1.1!important;margin-top:.35cqw!important;}
+#frontCard:not(.card-vertical) .seal-wrap{gap:.9cqw!important;}
+#frontCard:not(.card-vertical) .seal,#frontCard:not(.card-vertical) .seal-img{width:8.0cqw!important;height:8.0cqw!important;min-width:8.0cqw!important;flex:0 0 8.0cqw!important;font-size:2.25cqw!important;object-fit:contain!important;}
+#frontCard:not(.card-vertical) .seal small{font-size:.9cqw!important;}
+#frontCard:not(.card-vertical) .card-code{font-size:1.55cqw!important;line-height:1.1!important;padding:.65cqw .85cqw!important;}
+#frontCard:not(.card-vertical) .front-body{height:68%!important;flex:0 0 68%!important;min-height:0!important;grid-template-columns:19% minmax(0,1fr)!important;gap:3.0cqw!important;padding:1.5cqw 0 1.0cqw!important;align-items:center!important;}
+#frontCard:not(.card-vertical) .portrait-wrap{width:100%!important;height:auto!important;max-height:100%!important;min-height:0!important;aspect-ratio:3 / 4!important;padding:.65cqw!important;align-self:center!important;box-sizing:border-box!important;}
+#frontCard:not(.card-vertical) .portrait-wrap img,#frontCard:not(.card-vertical) .portrait-wrap .portrait{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:cover!important;object-position:var(--renai-photo-position,center 24%)!important;}
+#frontCard:not(.card-vertical) .photo-empty{font-size:1.65cqw!important;line-height:1.15!important;padding:.8cqw!important;}
+#frontCard:not(.card-vertical) .identity{min-width:0!important;max-width:100%!important;padding:0!important;overflow:hidden!important;}
+#frontCard:not(.card-vertical) .eyebrow{font-size:1.65cqw!important;line-height:1.1!important;letter-spacing:.12em!important;margin:0 0 .75cqw!important;}
+#frontCard:not(.card-vertical) .person{font-size:3.25cqw!important;line-height:1.06!important;letter-spacing:0!important;margin:0 0 .85cqw!important;overflow-wrap:anywhere!important;hyphens:auto!important;}
+#frontCard:not(.card-vertical) .nickname{font-size:1.85cqw!important;line-height:1.1!important;margin:0 0 .65cqw!important;}
+#frontCard:not(.card-vertical) .role{font-size:2.35cqw!important;line-height:1.08!important;letter-spacing:.045em!important;}
+#frontCard:not(.card-vertical) .rule{margin:1.0cqw 0!important;height:.16cqw!important;}
+#frontCard:not(.card-vertical) .meta{display:flex!important;gap:1.0cqw 1.45cqw!important;font-size:1.9cqw!important;line-height:1.12!important;}
+#frontCard:not(.card-vertical) .meta>span{min-width:0!important;}
+#frontCard:not(.card-vertical) .meta b{display:block!important;font-size:1.5cqw!important;line-height:1.1!important;margin-bottom:.35cqw!important;}
+#frontCard:not(.card-vertical) .front-signature{gap:1.0cqw!important;margin-top:1.0cqw!important;}
+#frontCard:not(.card-vertical) .signature-label{font-size:1.35cqw!important;line-height:1.1!important;}
+#frontCard:not(.card-vertical) .signature-img{width:15cqw!important;height:4.0cqw!important;max-width:100%!important;}
+#frontCard:not(.card-vertical) .signature-placeholder{width:15cqw!important;height:4.0cqw!important;font-size:2.65cqw!important;}
+#frontCard:not(.card-vertical) .executive-stamp{font-size:1.35cqw!important;line-height:1.1!important;}
+#frontCard:not(.card-vertical) .executive-stamp strong{font-size:2.0cqw!important;}
+#frontCard:not(.card-vertical) .executive-stamp small{font-size:1.15cqw!important;}
+#frontCard:not(.card-vertical) .front-foot{font-size:1.45cqw!important;line-height:1.1!important;letter-spacing:.07em!important;}
+#frontCard:not(.card-vertical) .side-name{font-size:1.75cqw!important;}
+#frontCard:not(.card-vertical) .vertical-mark{font-size:1.0cqw!important;}
+/* BACK: 2-column information grid, prominent address, practical QR size. */
+#backCard:not(.card-vertical){padding:3.0cqw!important;display:flex!important;flex-direction:column!important;}
+#backCard:not(.card-vertical) .back-head{height:18%!important;flex:0 0 18%!important;min-height:0!important;padding:0 0 1.5cqw!important;align-items:center!important;}
+#backCard:not(.card-vertical) .back-title{font-size:2.65cqw!important;line-height:1.08!important;letter-spacing:.09em!important;}
+#backCard:not(.card-vertical) .back-sub{font-size:1.85cqw!important;line-height:1.1!important;margin-top:.5cqw!important;}
+#backCard:not(.card-vertical) .card-code{font-size:1.55cqw!important;}
+#backCard:not(.card-vertical) .back-main{height:63%!important;flex:0 0 63%!important;min-height:0!important;grid-template-columns:minmax(0,1fr) 19%!important;gap:2.5cqw!important;padding:1.7cqw 0 1.0cqw!important;align-items:center!important;}
+#backCard:not(.card-vertical) .details{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:1.55cqw 2.0cqw!important;align-content:center!important;min-width:0!important;}
+#backCard:not(.card-vertical) .detail{min-width:0!important;}
+#backCard:not(.card-vertical) .detail.address-detail{grid-column:1/-1!important;}
+#backCard:not(.card-vertical) .detail label{font-size:1.75cqw!important;line-height:1.08!important;margin-bottom:.45cqw!important;letter-spacing:.07em!important;}
+#backCard:not(.card-vertical) .detail div{font-size:2.05cqw!important;line-height:1.13!important;overflow-wrap:anywhere!important;word-break:normal!important;}
+#backCard:not(.card-vertical) #qr{width:min(100%,16.5cqw)!important;max-width:100%!important;padding:.65cqw!important;box-sizing:border-box!important;}
+#backCard:not(.card-vertical) .qr-caption{font-size:1.45cqw!important;line-height:1.12!important;}
+#backCard:not(.card-vertical) .back-foot{height:15%!important;min-height:0!important;gap:1.8cqw!important;padding-top:1.3cqw!important;align-items:center!important;}
+#backCard:not(.card-vertical) .emblem-slot{width:8.5cqw!important;height:8.5cqw!important;flex:0 0 8.5cqw!important;}
+#backCard:not(.card-vertical) .emblem-slot img{max-width:100%!important;max-height:100%!important;object-fit:contain!important;}
+#backCard:not(.card-vertical) .legal{font-size:1.55cqw!important;line-height:1.18!important;text-align:left!important;}
+#backCard:not(.card-vertical) .legal strong{display:block!important;font-size:2.0cqw!important;line-height:1.1!important;margin-bottom:.55cqw!important;}
+/* Portrait templates remain supported and receive their own larger, card-relative type. */
+#frontCard.card-vertical .person{font-size:4.0cqw!important;line-height:1.05!important;}
+#frontCard.card-vertical .role,#frontCard.card-vertical .nickname{font-size:2.5cqw!important;}
+#frontCard.card-vertical .meta{font-size:2.1cqw!important;}
+#backCard.card-vertical .detail label{font-size:1.9cqw!important;}
+#backCard.card-vertical .detail div{font-size:2.35cqw!important;}
+/* Print and export stay at physical CR80 dimensions, independent of preview zoom. */
+#printRoot .print-page:not(.a4-print-page){width:85.60mm!important;height:53.98mm!important;}
+#printRoot .print-page:not(.a4-print-page) .stage{width:85.60mm!important;height:53.98mm!important;}
+#printRoot .print-page:not(.a4-print-page) .stage>.card:not(.card-vertical){width:85.60mm!important;height:53.98mm!important;min-width:85.60mm!important;min-height:53.98mm!important;max-width:85.60mm!important;max-height:53.98mm!important;aspect-ratio:85.60 / 53.98!important;container-type:inline-size!important;}

@@ -1,0 +1,154 @@
+/* RENAI GVTL V1.3.3 — phone-first layout correction.
+   Keeps the desktop layout and existing editor/data/storage logic untouched. */
+@media (max-width: 899px) and (orientation: portrait) {
+  :root {
+    --renai-android-nav-h: 62px;
+    --renai-android-bar-h: 54px;
+  }
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  .app {
+    height: calc(100dvh - env(safe-area-inset-top)) !important;
+    max-height: calc(100dvh - env(safe-area-inset-top)) !important;
+  }
+  .layout {
+    height: calc(100dvh - env(safe-area-inset-top) - var(--renai-android-bar-h) - var(--renai-android-nav-h) - env(safe-area-inset-bottom)) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    /* Preview is a compact working reference; the form gets most of the screen. */
+    grid-template-rows: minmax(126px, 25dvh) minmax(0, 1fr) !important;
+    grid-template-areas: "preview" "editor" !important;
+  }
+  .layout > .preview {
+    padding: 4px 7px 2px !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  .preview-top {
+    flex: 0 0 28px !important;
+    min-height: 28px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    gap: 8px !important;
+  }
+  .preview-top::-webkit-scrollbar { display: none !important; }
+  .preview-top h2 {
+    flex: 0 0 auto !important;
+    font-size: 9px !important;
+  }
+  .preview-top .tabs {
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+  }
+  .preview-top .tabs button {
+    min-height: 25px !important;
+    padding: 3px 7px !important;
+    font-size: 9px !important;
+  }
+  .stage {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding: 1px !important;
+  }
+  .stage > .card:not(.card-vertical) {
+    width: min(100%, calc((25dvh - 57px) * 1.585)) !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    height: auto !important;
+    aspect-ratio: 85.6 / 54 !important;
+  }
+  .stage > .card.card-vertical {
+    height: min(100%, calc(25dvh - 57px)) !important;
+    width: auto !important;
+    max-width: 100% !important;
+  }
+  .preview > .note { display: none !important; }
+  .layout > aside.panel {
+    min-height: 0 !important;
+    height: 100% !important;
+    padding: 7px 9px 8px !important;
+    overflow: hidden !important;
+  }
+  .editor-pages {
+    flex: 1 1 0% !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    padding: 0 0 16px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .editor-page.active {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 0 22px !important;
+    overflow: visible !important;
+  }
+  .editor-page .page-intro {
+    margin: 2px 0 12px !important;
+  }
+  .editor-page .page-intro h2 { font-size: 17px !important; }
+  .editor-page .page-intro p {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+  }
+  .editor-page > h2 {
+    margin: 13px 0 9px !important;
+    font-size: 13px !important;
+  }
+  .editor-page .field {
+    width: 100% !important;
+    margin: 0 0 12px !important;
+  }
+  .editor-page input:not([type=checkbox]):not([type=radio]):not([type=range]),
+  .editor-page textarea,
+  .editor-page select {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 44px !important;
+    font-size: 16px !important;
+  }
+  .editor-page .actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .editor-page .actions button { width: 100% !important; min-width: 0 !important; }
+  .editor-page .uploads {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .renai-editor-bottom-nav {
+    height: calc(var(--renai-android-nav-h) + env(safe-area-inset-bottom)) !important;
+    padding-bottom: calc(5px + env(safe-area-inset-bottom)) !important;
+  }
+}
+@media (max-width: 380px) and (orientation: portrait) {
+  .layout { grid-template-rows: minmax(116px, 23dvh) minmax(0, 1fr) !important; }
+  .stage > .card:not(.card-vertical) {
+    width: min(100%, calc((23dvh - 52px) * 1.585)) !important;
+  }
+  .stage > .card.card-vertical { height: min(100%, calc(23dvh - 52px)) !important; }
+  .editor-page .actions { grid-template-columns: minmax(0,1fr) !important; }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .layout {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    grid-template-areas: "preview editor" !important;
+  }
+  .layout > .preview { padding: 3px 6px !important; }
+  .preview-top { flex-basis: 25px !important; min-height: 25px !important; }
+  .preview-top .tabs button { min-height: 22px !important; }
+  .preview > .note { display: none !important; }
+  .editor-pages { height: 0 !important; flex: 1 1 0% !important; }
+}

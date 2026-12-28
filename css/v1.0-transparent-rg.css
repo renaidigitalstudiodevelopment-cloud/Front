@@ -1,0 +1,51 @@
+/* RENAI GVTL Identity Studio V1.0
+   Scoped transparent RG assets. Geometry is intentionally unchanged. */
+
+/* Front corporate logo: preserve its existing dimensions and placement. */
+#frontCard #logoImage,
+#frontCard #logoFallback {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+}
+
+/* Front RG seal: clear only the emblem itself, not its wrapper/card-code. */
+#frontCard #sealImage,
+#frontCard #sealFallback {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+}
+
+/* Back RG emblem: retain slot dimensions and position, remove its frame. */
+#backCard #backEmblemSlot {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+#backCard #backEmblemSlot img {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+}
+#backCard #backEmblemPlaceholder {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}

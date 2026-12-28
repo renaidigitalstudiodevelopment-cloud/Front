@@ -1,0 +1,56 @@
+/* RENAI GVTL Identity Studio V1.3.9 — live preview only */
+.stage > #frontCard,
+.stage > #backCard {
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  transform: none !important;
+  transform-origin: center center !important;
+}
+
+/* Keep portrait proportions stable while the card itself scales responsively. */
+#frontCard .portrait-wrap {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  aspect-ratio: 3 / 4 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+#frontCard .portrait-wrap img:not(.hidden),
+#frontCard .portrait-wrap .portrait:not(.hidden) {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 24% !important;
+}
+
+/* Keep long names and labels inside the physical card bounds. */
+#frontCard .identity,
+#frontCard .person,
+#frontCard .nickname,
+#frontCard .role,
+#frontCard .meta,
+#frontCard .meta > span,
+#backCard .details,
+#backCard .detail,
+#backCard .detail > div {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere !important;
+  box-sizing: border-box !important;
+}
+#frontCard .person {
+  line-height: 1.08 !important;
+  white-space: normal !important;
+  text-wrap: pretty;
+}
+
+/* Prevent browser/device zoom from changing the card's internal geometry. */
+.stage > .card {
+  container-type: inline-size !important;
+  flex-shrink: 0 !important;
+}
