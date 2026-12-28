@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head><script src="./js/db.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<title>Proyek Saya · RENAI GVTL Identity Studio V1.4.9</title>
+<link rel="stylesheet" href="./css/modular-shell.css?v=1.3">
+<link rel="stylesheet" href="./css/v1.2-workflow.css?v=1.3">
+<link rel="stylesheet" href="./css/v1.3.8-global-ui-polish.css?v=1.3.8">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon.png"><link rel="apple-touch-icon" href="./icons/icon.png"></head>
+<body class="renai-project-home">
+<main class="renai-project-shell">
+<header class="renai-project-header">
+ <a class="renai-project-brand" href="./index.html"><span class="renai-project-mark">RG</span><span><b>RENAI GVTL</b><small>IDENTITY STUDIO · PROJECTS</small></span></a>
+ <a class="renai-project-backhome" href="./index.html">← Kembali ke Beranda</a><span class="renai-version">V1.4.9</span>
+</header>
+<section class="renai-project-hero">
+ <div class="renai-kicker">RUANG KERJA DESAIN</div>
+ <h1>Proyek Saya</h1>
+ <p>Kelola dan lanjutkan semua pekerjaan desain identitasmu.</p>
+ <div class="renai-project-actions">
+  <button id="createProject" class="renai-primary" type="button">＋ BUAT PROYEK BARU</button>
+  <button id="refreshProjects" class="renai-quiet" type="button">↻ Segarkan</button>
+ </div>
+</section>
+<section class="renai-project-toolbar">
+ <div><strong>Semua proyek</strong><small id="projectCount">Memuat proyek…</small></div>
+ <input id="projectSearch" type="search" placeholder="Cari nama proyek…" aria-label="Cari proyek">
+</section>
+<div id="projectList" class="renai-project-grid" aria-live="polite"><div class="renai-project-empty">Memuat proyek tersimpan…</div></div>
+<p id="hubStatus" class="renai-hub-status" role="status">Penyimpanan lokal perangkat aktif.</p>
+<footer class="renai-project-footer">Proyek dan data formulir tersimpan lokal di browser perangkat ini (IndexedDB). Data tidak dikirim ke server dan tidak otomatis tersinkron ke perangkat lain. Gunakan ekspor/cadangan bila ingin memindahkannya.</footer>
+</main>
+
+
+<nav class="renai-bottom-nav" aria-label="Navigasi utama">
+<a href="./index.html"><span class="nav-icon">⌂</span><span class="nav-label">Beranda</span></a>
+<a class="active" aria-current="page" href="./projects.html"><span class="nav-icon">▣</span><span class="nav-label">Proyek</span></a>
+<a href="./templates.html"><span class="nav-icon">▦</span><span class="nav-label">Template</span></a>
+<a href="./stickers.html"><span class="nav-icon">◇</span><span class="nav-label">Stiker</span></a>
+<a href="./settings.html"><span class="nav-icon">⚙</span><span class="nav-label">Setelan</span></a>
+</nav>
+<script src="./js/project-hub-v12.js?v=1.3"></script>
+<script src="./js/pwa.js"></script><link rel="stylesheet" href="./css/fix.css"></body></html>
