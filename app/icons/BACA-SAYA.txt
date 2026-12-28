@@ -1,0 +1,1 @@
+icon.png, icon-192.png, icon-maskable.png dibuat dari icons.png.
