@@ -590,10 +590,22 @@ const TPL={'01':['Executive Signature','classic','rounded'],'02':['Corporate Tec
 '05':['Ivory Minimal','right','rounded','#fbf7ee','#eadfc6','#8a6a22','#1d1a14'],'06':['Blue Authority','classic','hex','#07152f','#123a78','#8fc3ff'],
 '07':['Copper Vertikal','vert','circle','#1c0d07','#5a2a14','#f0a878'],'08':['Graphite Vertikal','vert','square','#0d0e10','#33373d','#e4e7ec'],
 '09':['Crimson Portrait','big','square','#22060b','#63101f','#ffb3a8'],'10':['Silver Vertikal','vert','hex','#e9ecf0','#b9c0c9','#2b4a70','#10151c'],
+'11':['Platinum Polos','classic','rounded','#fdfdfd','#e7e9ee','#1f2a44','#111827','plain'],
+'12':['Pinstripe Navy','right','rounded','#0a1530','#132a57','#d9b86c','#ffffff','lines'],
+'13':['Diagonal Emas','classic','square','#0b0b0d','#1c1a15','#e8c36a','#ffffff','stripes'],
+'14':['Emerald Wave','big','rounded','#03271f','#0b5a45','#e6cf8f','#ffffff','waves'],
+'15':['Blueprint Grid','right','square','#08203a','#0d3563','#7fd4ff','#ffffff','grid'],
+'16':['Carbon Dots','classic','hex','#101114','#1f2126','#ff8a3d','#ffffff','dots'],
+'17':['Corporate Band','classic','rounded','#ffffff','#eef2f8','#0b4fa8','#0f172a','band'],
+'18':['Maroon Frame','classic','circle','#2a0710','#4d0f1f','#e9c98a','#ffffff','frame'],
+'19':['Hitam Polos Vertikal','vert','rounded','#08080a','#141418','#d8b56a','#ffffff','plain'],
+'20':['Putih Garis Vertikal','vert','circle','#ffffff','#e9edf5','#9a1b2f','#14161c','lines'],
+b5:['Bank · Carbon Garis','bank','','#0c0d10','#22242b','#9fe0ff','#ffffff','lines'],
+b6:['Bank · Putih Polos','bank','','#ffffff','#e8ecf4','#0b3f8a','#101828','plain'],
 b1:['Bank · Obsidian','bank','','#050506','#26262b','#e2c178'],b2:['Bank · Royal Blue','bank','','#041238','#1647a8','#dbe6ff'],
 b3:['Bank · Emerald','bank','','#032219','#0f6b4f','#d7e8df'],b4:['Bank · Ivory','bank','','#f7f1e3','#dcc99c','#80601d','#201a10']};
 let tpl='01',shape='';let CARD={};try{CARD=JSON.parse(localStorage.getItem('renai-card-colors')||'{}')}catch(_){}try{const t=JSON.parse(localStorage.getItem(TKEY)||'{}');if(TPL[t.tpl]){tpl=t.tpl;shape=t.shape||''}}catch(_){}
-const bank={lcBankName:'NAMA BANK CONTOH',lcBankNo:'0000',lcBankHolder:'NAMA PEMEGANG',lcBankExp:'12/30'};
+const bank={lcBankName:'NAMA BANK CONTOH',lcBankNo:'0000 0000 0000',lcBankType:'PLATINUM BUSINESS',lcBankHolder:'NAMA PEMEGANG',lcBankExp:'12/30'};
 for(const[id,d]of Object.entries(bank)){const i=document.createElement('input');i.type='hidden';i.id=id;i.value=localStorage.getItem(id)||d;i.addEventListener('input',()=>localStorage.setItem(id,i.value));document.body.appendChild(i)}
 const keyOf=t=>t==='01'?BASE:BASE+'-'+t;let KEY=keyOf(tpl);
 const POS={right:{front:{photo:[1340,458],siglabel:[1340,682],sign:[1340,760,.85],exec:[310,306],name:[605,407],role:[410,508],phone:[266,641],birth:[628,633],status:[974,642],side:[745,787]}},
@@ -607,9 +619,19 @@ function photo(c){const k=shape||TPL[tpl][2],[x,y,w,h]=[137,281,258,355],i=img(s
  if(tpl==='01'&&k!=='rounded'){c.fillStyle='#08080a';c.fillRect(x-14,y-14,w+28,h+28)}
  shapePath(c,k,x,y,w,h);c.fillStyle='#262b35';c.fill();if(i){const b=k==='circle'||k==='square'?[x,y+(h-w)/2,w,w]:[x,y,w,h],r=Math.max(b[2]/i.naturalWidth,b[3]/i.naturalHeight);masked(c,i,[x,y,w,h],[b[0]+(b[2]-i.naturalWidth*r)/2,b[1]+(b[3]-i.naturalHeight*r)/2,i.naturalWidth*r,i.naturalHeight*r],g=>shapePath(g,k,x,y,w,h))}
  if(tpl!=='01'||k!=='rounded'){shapePath(c,k,x,y,w,h);c.strokeStyle=GOLD;c.lineWidth=6;c.stroke()}}
-function themed(c){const[,,,a,b]=TPL[tpl],g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,W,H);
- c.strokeStyle=GOLD;c.globalAlpha=.18;c.lineWidth=3;for(let i=0;i<7;i++){c.beginPath();c.arc(W,0,220+i*70,0,7);c.stroke()}c.globalAlpha=1;c.lineWidth=8;c.strokeRect(14,14,W-28,H-28)}
-function sticker(c,o){if(o.st==='img'){const i=img(o.data);if(i){const r=220/Math.max(i.naturalWidth,i.naturalHeight);c.drawImage(i,-i.naturalWidth*r/2,-i.naturalHeight*r/2,i.naturalWidth*r,i.naturalHeight*r)}return}
+function themed(c){const[,,,a,b,,,p]=TPL[tpl],g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.save();c.strokeStyle=c.fillStyle=GOLD;c.lineWidth=3;c.globalAlpha=.2;const line=(...q)=>{c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[2],q[3]);c.stroke()};
+ if(p==='lines')for(let y=30;y<H;y+=26){c.globalAlpha=.09;line(0,y,W,y)}
+ else if(p==='stripes')for(let i=0;i<9;i++){c.lineWidth=i%3?4:22;line(W*.62+i*55,0,W*.38+i*55,H)}
+ else if(p==='waves')for(let i=0;i<10;i++){c.beginPath();c.moveTo(0,H*.62+i*24);c.bezierCurveTo(W*.3,H*.4+i*30,W*.65,H+i*8,W,H*.5+i*26);c.stroke()}
+ else if(p==='grid'){c.globalAlpha=.1;for(let x=0;x<W;x+=64)line(x,0,x,H);for(let y=0;y<H;y+=64)line(0,y,W,y)}
+ else if(p==='dots')for(let x=30;x<W;x+=34)for(let y=30;y<H;y+=34){c.beginPath();c.arc(x,y,3,0,7);c.fill()}
+ else if(p==='band'){c.globalAlpha=1;c.fillRect(0,0,W,18);c.fillRect(0,H-46,W,8);c.fillRect(0,H-24,W,24)}
+ else if(p==='frame'){c.globalAlpha=.9;c.strokeRect(30,30,W-60,H-60);c.lineWidth=1.5;c.strokeRect(44,44,W-88,H-88)}
+ else if(p!=='plain'){for(let i=0;i<7;i++){c.beginPath();c.arc(W,0,220+i*70,0,7);c.stroke()}c.globalAlpha=1;c.lineWidth=8;c.strokeRect(14,14,W-28,H-28)}
+ c.restore()}
+const FONTS={sans:'Roboto,Inter,Arial,sans-serif',serif:'"Noto Serif",Georgia,serif',script:'"Dancing Script",cursive',mono:'monospace'};
+function sticker(c,o){if(o.st==='text'){txt(c,o.text,0,16,1400,48,{color:o.color||WHITE,weight:700,align:'center',font:FONTS[o.font]||FONTS.sans});return}if(o.st==='img'){const i=img(o.data);if(i){const r=360/Math.max(i.naturalWidth,i.naturalHeight);c.drawImage(i,-i.naturalWidth*r/2,-i.naturalHeight*r/2,i.naturalWidth*r,i.naturalHeight*r)}return}
  const col=o.color||GOLD;c.fillStyle='rgba(0,0,0,.65)';c.strokeStyle=col;c.lineWidth=6;c.beginPath();c.roundRect(-140,-45,280,90,45);c.fill();c.stroke();txt(c,o.st,0,11,250,30,{color:col,weight:800,align:'center'})}
 let L={front:{},back:{}};try{L=Object.assign(L,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){}
 const migrate=()=>{const b=L.back||(L.back={});if(b.logo&&!b.emblem){b.emblem=b.logo;delete b.logo}};migrate();
@@ -618,14 +640,14 @@ const conf=(s,id)=>L[s][id]||(L[s][id]={x:0,y:0,s:100,f:100});
 function img(src){if(!src)return null;let i=cache[src];if(!i){i=cache[src]=new Image();i.onload=()=>{last=''};i.src=src}return i.complete&&i.naturalWidth?i:null}
 const src=id=>{const e=$(id);const s=e?.getAttribute('src');return s&&!e.classList.contains('hidden')?s:''};
 function txt(c,t,x,y,max,size,{color=WHITE,weight=400,font=SANS,align='left',space=0,style=''}={}){
- if(!t)return;if(V&&cur.cx!=null){align='center';x=cur.cx}size*=FS*(cur.f||100)/100;color=cur.color||color;c.fillStyle=color;c.textAlign=align;c.letterSpacing=space+'px';
+ if(cur.rec&&!cur.nested){const i=cur.n++;cur.rec[i]=t;if(cur.tx?.[i]!=null)t=cur.tx[i]}if(!t)return;if(V&&cur.cx!=null){align='center';x=cur.cx}size*=FS*(cur.f||100)/100;color=cur.color||color;c.fillStyle=color;c.textAlign=align;c.letterSpacing=space+'px';
  do{c.font=`${style} ${weight} ${size}px ${font}`}while(c.measureText(t).width>max&&--size>12);
  c.fillText(t,x,y,max)}
 function wrap(c,t,max,size,weight,font,lines){
  for(;;size--){c.font=`${weight} ${size}px ${font}`;c.letterSpacing='0px';const out=[''];
   for(const w of t.split(/\s+/)){const k=(out.at(-1)+' '+w).trim();if(c.measureText(k).width>max&&out.at(-1))out.push(w);else out[out.length-1]=k}
   if(out.length<=lines||size<=14)return{out,size}}}
-function block(c,t,x,y,max,size,lh,lines,o={}){if(!t)return;size*=FS*(cur.f||100)/100;if(V)max=Math.min(max,1100);const r=wrap(c,t,max,size,o.weight||400,o.font||SANS,lines);r.out.forEach((l,i)=>txt(c,l,x,y+i*lh*(cur.f||100)/100,max,r.size/(FS*(cur.f||100)/100),o))}
+function block(c,t,x,y,max,size,lh,lines,o={}){if(cur.rec){const i=cur.n++;cur.rec[i]=t;if(cur.tx?.[i]!=null)t=cur.tx[i]}if(!t)return;cur.nested=true;size*=FS*(cur.f||100)/100;if(V)max=Math.min(max,1100);const r=wrap(c,t,max,size,o.weight||400,o.font||SANS,lines);r.out.forEach((l,i)=>txt(c,l,x,y+i*lh*(cur.f||100)/100,max,r.size/(FS*(cur.f||100)/100),o));cur.nested=false}
 function pic(c,i,x,y,w,h,r,cover){if(!i)return false;
  const s=(cover?Math.max:Math.min)(w/i.naturalWidth,h/i.naturalHeight),dw=i.naturalWidth*s,dh=i.naturalHeight*s;
  masked(c,i,[x,y,w,h],[x+(w-dw)/2,y+(h-dh)/2,dw,dh],g=>{g.beginPath();g.roundRect(x,y,w,h,r)});return true}
@@ -680,7 +702,8 @@ function draw(cv,side,width=W,marks=false){
   if(side==='front'){
    item('bankname','Nama bank',[100,90,900,80],'lcBankName',()=>txt(c,v('lcBankName'),100,150,900,56,{color:GOLD,weight:800}));
    item('chip','Chip',[110,330,190,140],'',()=>{c.fillStyle='#d9b45a';c.beginPath();c.roundRect(110,330,190,140,24);c.fill();c.strokeStyle='#6d5320';c.lineWidth=4;c.strokeRect(160,330,90,140);c.strokeRect(110,375,190,50)});
-   item('number','4 digit terakhir',[110,545,1100,100],'lcBankNo',()=>txt(c,'••••  ••••  ••••  '+v('lcBankNo').replace(/\D/g,'').slice(-4),110,620,1200,82,{weight:600,space:4}));
+   item('number','Nomor rekening / kartu',[110,545,1350,100],'lcBankNo',()=>txt(c,v('lcBankNo'),110,620,1350,82,{weight:600,space:4}));
+   item('type','Jenis kartu',[110,190,700,60],'lcBankType',()=>txt(c,v('lcBankType'),110,230,700,32,{color:GOLD,space:5}));
    item('holder','Nama pemegang',[110,760,800,120],'lcBankHolder',()=>{txt(c,'CARD HOLDER',110,790,400,26,{color:GOLD});txt(c,v('lcBankHolder').toUpperCase(),110,855,800,48,{weight:700})});
    item('expiry','Berlaku sampai',[1000,760,250,120],'lcBankExp',()=>{txt(c,'VALID THRU',1000,790,250,26,{color:GOLD});txt(c,v('lcBankExp'),1000,855,250,48,{weight:700})});
    item('logo','Logo',[1330,80,160,160],'',()=>pic(c,img(src('logoImage')),1330,80,160,160,20));
@@ -691,13 +714,13 @@ function draw(cv,side,width=W,marks=false){
   }}
  ITEMS[side]=list;
  const P=(POS[kind]||{})[side]||{};for(const k in list){const[x,y,w,h]=list[k].box,m=P[k];list[k].home=m?[m[0],m[1],m[2]||1]:[x+w/2,y+h/2,1]}
- const paint=(id,base)=>{const it=list[base];if(!it)return;const o=conf(side,id);if(o.hide)return;cur={...o,cx:it.box[0]+it.box[2]/2};const[x,y,w,h]=it.box,mx=x+w/2,my=y+h/2,[hx,hy,hs]=it.home;
+ const paint=(id,base)=>{const it=list[base];if(!it)return;const o=conf(side,id);if(o.hide)return;cur={...o,cx:it.box[0]+it.box[2]/2,n:0,rec:[]};it.texts=cur.rec;const[x,y,w,h]=it.box,mx=x+w/2,my=y+h/2,[hx,hy,hs]=it.home;
   c.save();c.translate(hx+cur.x,hy+cur.y);c.scale(hs*cur.s/100,hs*cur.s/100);c.translate(-mx,-my);FS=glob;c.filter=`brightness(${light}%)`;it.fn();
   if(marks&&unlocked){c.filter='none';c.setLineDash(id===sel?[]:[8,8]);c.lineWidth=id===sel?7:2;c.strokeStyle=id===sel?'#35d0ff':'rgba(255,255,255,.35)';c.strokeRect(x,y,w,h)}
   c.restore();FS=1;cur={}};
  Object.keys(list).forEach(id=>paint(id,id));
  Object.entries(L[side]).forEach(([id,o])=>{if(o.of)paint(id,o.of)});
- Object.entries(L[side]).forEach(([id,o])=>{if(!o.st)return;list[id]={name:'Stiker '+(o.st==='img'?'gambar':o.st),box:[-140,-70,280,140],home:[W/2,H/2,1]};if(o.hide)return;cur={};c.save();c.translate(W/2+o.x,H/2+o.y);c.scale(o.s/100,o.s/100);sticker(c,o);
+ Object.entries(L[side]).forEach(([id,o])=>{if(!o.st)return;list[id]={name:o.st==='text'?'Teks: '+String(o.text).slice(0,20).replace(/[<&"]/g,''):'Stiker '+(o.st==='img'?'gambar':String(o.st).replace(/[<&"]/g,'')),box:[-140,-70,280,140],home:[W/2,H/2,1]};if(o.hide)return;cur={f:o.f};c.save();c.translate(W/2+o.x,H/2+o.y);c.scale(o.s/100,o.s/100);sticker(c,o);
   if(marks&&unlocked){c.strokeStyle=id===sel?'#35d0ff':'#8888';c.lineWidth=5;c.strokeRect(-140,-70,280,140)}c.restore()});
  return cv}
 const view=document.createElement('canvas');view.id='lcView';view.setAttribute('aria-label','Pratinjau kartu');front.parentNode.insertBefore(view,front);
@@ -722,8 +745,8 @@ const panel=document.createElement('div');panel.id='lcPanel';
 panel.innerHTML=`<h3>EDITOR TATA LETAK</h3>
 <div class="g2"><button type="button" data-a="lock"></button><button type="button" data-a="zoom">PERBESAR</button></div>
 <label>Elemen<select id="lcSel"></select></label>
-<label>Isi teks<input id="lcText" type="text"></label>
-<label>Judul elemen<input id="lcLabel" type="text" placeholder="bawaan"></label>
+<div hidden><input id="lcText">
+<label>Judul elemen<input id="lcLabel" type="text" placeholder="bawaan"></div><div id="lcTexts"></div><div class="g2"><button type="button" data-a="newtext">＋ TEKS BARU</button><button type="button" data-a="textreset">TEKS ASLI</button></div>
 <div class="g3"><span></span><button type="button" data-m="0,-5">▲</button><span></span><button type="button" data-m="-5,0">◀</button><button type="button" data-a="center">⟲ posisi</button><button type="button" data-m="5,0">▶</button><span></span><button type="button" data-m="0,5">▼</button><span></span></div>
 <label>Ukuran elemen <output id="lcSo"></output><input id="lcS" type="range" min="40" max="220"></label>
 <label>Ukuran huruf <output id="lcFo"></output><input id="lcF" type="range" min="50" max="200"></label>
@@ -746,13 +769,20 @@ function sync(){const s=side(),list=ITEMS[s];if(!list)return;if(!sel||!(list[sel
  panel.querySelector('[data-a=hide]').textContent=o.hide?'TAMPILKAN':'HAPUS';
  panel.querySelectorAll('select~*,input,[data-m],[data-a]:not([data-a=lock]):not([data-a=zoom])').forEach(e=>{if(e.id!=='lcSel'&&e.id!=='lcText')e.disabled=!unlocked});
  q('lcLabel').disabled=!unlocked||!String(info()?.fn).includes('T(');
+ texts();
  view.style.touchAction=unlocked?'none':'auto'}
+function texts(){const box=q('lcTexts'),s=side(),o=L[s][sel]||{},it=ITEMS[s]?.[base()];if(box.contains(document.activeElement)&&box.dataset.sel===s+sel)return;box.dataset.sel=s+sel;box.replaceChildren();
+ const add=(label,val,fn)=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=label;i.value=val??'';let fresh=true;i.oninput=()=>{if(fresh){mark();fresh=false}fn(i.value);store();redraw()};i.onblur=()=>setTimeout(texts,50);l.appendChild(i);box.appendChild(l)};
+ if(o.st==='text'){add('Isi teks',o.text,x=>conf(s,sel).text=x);const f=document.createElement('select');f.innerHTML=Object.keys(FONTS).map(k=>`<option>${k}</option>`).join('');f.value=o.font||'sans';f.onchange=()=>{mark();conf(s,sel).font=f.value;store();redraw()};box.appendChild(f);return}
+ (it?.texts||[]).forEach((orig,i)=>{const linked=it.field&&$(it.field)&&String(orig).toLowerCase()===v(it.field).toLowerCase()&&o.tx?.[i]==null;
+  add('Teks '+(i+1)+' (kosongkan = hapus)',o.tx?.[i]??orig,x=>{if(linked){const el=$(it.field);el.value=x;el.dispatchEvent(new Event('input',{bubbles:true}))}else{const c=conf(s,sel);(c.tx||(c.tx={}))[i]=x}})})}
 panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,s=side();
+ if(a==='newtext'){addSticker({st:'text',text:'Teks baru'});return}
  if(a==='lock'){unlocked=!unlocked;}else if(a==='zoom')window.renaiZoom(view);
  else if(a==='undo'||a==='redo'){const from=a==='undo'?undo:redo,to=a==='undo'?redo:undo;if(!from.length)return;to.push(JSON.stringify(L));L=JSON.parse(from.pop())}
  else{mark();const o=conf(s,sel);
   if(b.dataset.m){const[x,y]=b.dataset.m.split(',').map(Number);o.x+=x;o.y+=y}
-  else if(a==='center'){o.x=o.y=0}else if(a==='hide')o.hide=!o.hide;
+  else if(a==='center'){o.x=o.y=0}else if(a==='textreset'){delete o.tx;delete o.label}else if(a==='hide')o.hide=!o.hide;
   else if(a==='dup'){const id=base()+'_'+Date.now();L[s][id]={...o,of:base(),x:o.x+25,y:o.y+25,hide:false};sel=id}
   else if(a==='reset'){if(o.of){delete L[s][sel]}else delete L[s][sel]}
   else if(a==='all'){L[s]={}}}
@@ -768,7 +798,11 @@ view.addEventListener('pointerdown',e=>{if(!unlocked)return;const[px,py]=at(e),s
 view.addEventListener('pointermove',e=>{if(!drag)return;const[px,py]=at(e);drag.o.x=Math.round(px+drag.dx);drag.o.y=Math.round(py+drag.dy);redraw()});
 for(const t of['pointerup','pointercancel'])view.addEventListener(t,()=>{if(drag){drag=null;store()}});
 view.addEventListener('click',()=>{if(!unlocked)window.renaiZoom(view)});
-const extra=document.createElement('div');extra.innerHTML=`<h3>STIKER</h3><div class="g2">${['EXECUTIVE','✔ VERIFIED','PRIVATE ACCESS','★ VIP'].map(t=>`<button type="button" data-st="${t}">${t}</button>`).join('')}</div><label>Stiker dari gambar<input id="lcStFile" type="file" accept="image/*"></label>`;panel.appendChild(extra);
+const extra=document.createElement('div');extra.innerHTML=`<button type="button" class="st-open">✦ BUKA GALERI STIKER</button>`;panel.appendChild(extra);
+const sheet=document.createElement('dialog');sheet.className='rn-sheet';sheet.innerHTML=`<header><b>Galeri Stiker</b><button type="button">Tutup</button></header><input type="search" placeholder="Cari stiker…"><div></div>`;document.body.appendChild(sheet);
+let galReady=false;extra.querySelector('button').onclick=()=>{if(!galReady){galReady=true;window.renaiGallery?.(sheet.lastElementChild,data=>{addSticker({st:'img',data});sheet.close()})}sheet.showModal()};
+sheet.querySelector('button').onclick=()=>sheet.close();
+sheet.querySelector('input').oninput=e=>{const k=e.target.value.toLowerCase();sheet.querySelectorAll('.st-item').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(k))};
 const addSticker=o=>{mark();const id='st'+Date.now();L[side()][id]={x:0,y:0,s:100,f:100,...o};sel=id;unlocked=true;store();redraw()};
 window.renaiGallery?.(extra.appendChild(document.createElement('div')),data=>addSticker({st:'img',data}));
 window.renaiAddSticker=addSticker;
@@ -776,12 +810,10 @@ window.renaiAddSticker=addSticker;
  page.innerHTML='<div class="page-intro"><h2>Stiker</h2><p>Teks atau gambar, langsung tampil di kartu</p></div><div class="field"><label for="stText">Teks stiker</label><input id="stText" maxlength="30"></div><button type="button" id="stAdd">Pasang teks</button><div id="stGal"></div>';
  page.querySelector('#stAdd').onclick=()=>{const t=page.querySelector('#stText').value.trim();if(t)addSticker({st:t})};
  window.renaiGallery?.(page.querySelector('#stGal'),data=>addSticker({st:'img',data}));}}
-extra.addEventListener('click',e=>{const t=e.target.closest('[data-st]')?.dataset.st;if(t){e.stopPropagation();addSticker({st:t})}});
-q('lcStFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const r=Math.min(1,400/Math.max(i.width,i.height)),k=document.createElement('canvas');k.width=i.width*r;k.height=i.height*r;k.getContext('2d').drawImage(i,0,0,k.width,k.height);URL.revokeObjectURL(u);addSticker({st:'img',data:k.toDataURL()});e.target.value=''};i.src=u};
 const pick=document.createElement('div');pick.id='lcPick';pick.className='lcbox';
 pick.innerHTML=`<h3>TEMPLATE KARTU</h3><div class="g2">${Object.entries(TPL).map(([k,t])=>`<button type="button" data-t="${k}" style="background:linear-gradient(135deg,${t[3]||'#111'},${t[4]||'#8a6a22'});color:${t[6]||'#fff'}">${t[0]}</button>`).join('')}</div>
 <label>Bentuk foto<select id="lcShape"><option value="">Bawaan template</option><option value="rounded">Sudut bulat</option><option value="square">Persegi</option><option value="circle">Lingkaran</option><option value="hex">Segi enam</option></select></label>
-<div id="lcBank"><h3>DATA KARTU BANK (contoh)</h3>${[['lcBankName','Nama bank'],['lcBankNo','4 digit terakhir'],['lcBankHolder','Nama pemegang'],['lcBankExp','Berlaku sampai']].map(([i,n])=>`<label>${n}<input data-b="${i}" value="${$(i).value.replace(/"/g,'&quot;')}"></label>`).join('')}</div>`;
+<div id="lcBank"><h3>DATA KARTU BANK (contoh)</h3>${[['lcBankName','Nama bank'],['lcBankNo','Nomor rekening / kartu'],['lcBankType','Jenis kartu'],['lcBankHolder','Nama pemegang'],['lcBankExp','Berlaku sampai']].map(([i,n])=>`<label>${n}<input data-b="${i}" value="${$(i).value.replace(/"/g,'&quot;')}"></label>`).join('')}</div>`;
 const old=$('renaiV155Templates');if(old){old.parentNode.insertBefore(pick,old);old.style.display='none'}else page?.appendChild(pick);
 function apply(t,sh=shape){if(!TPL[t])return;store();tpl=t;shape=sh;KEY=keyOf(t);L={front:{},back:{}};try{Object.assign(L,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(_){}migrate();undo=[];redo=[];sel=null;localStorage.setItem(TKEY,JSON.stringify({tpl,shape}));
  view.classList.toggle('vert',TPL[t][1]==='vert');pick.querySelector('#lcBank').hidden=TPL[t][1]!=='bank';pick.querySelector('#lcShape').value=shape;pick.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));redraw()}

@@ -45,13 +45,14 @@ function projectCard(p){
  el.querySelectorAll('button').forEach(b=>b.addEventListener('click',async()=>{
   const act=b.dataset.act;
   try{
-   if(act==='open'){openProject(p.id);return;}
-   if(act==='rename'){const n=prompt('Nama proyek baru:',p.name||'');if(n&&n.trim()){p.name=n.trim();p.updated=Date.now();await put(p);status('Nama proyek diperbarui.');}}
-   if(act==='duplicate'){const copy=JSON.parse(JSON.stringify(p));copy.id='p-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);copy.name=(p.name||'Proyek')+' - Salinan';copy.updated=Date.now();await put(copy);status('Proyek berhasil diduplikasi.');}
-   if(act==='delete'){if(!confirm('Hapus proyek “'+(p.name||'Proyek tanpa nama')+'”? Penghapusan tidak dapat dibatalkan.'))return;await del(p.id);if(localStorage.getItem(ACTIVE)===p.id){localStorage.removeItem(ACTIVE);localStorage.setItem(WORK,'blank');}status('Proyek dihapus dari perangkat.');}
+   if(act==='open'){window.RENAI_SCOPE.restore(p.id,p.kartu);openProject(p.id);return;}
+   if(act==='rename'){const n=await renaiPrompt('Nama proyek baru:',p.name||'');if(n&&n.trim()){p.name=n.trim();p.updated=Date.now();await put(p);status('Nama proyek diperbarui.');}}
+   if(act==='duplicate'){const copy=JSON.parse(JSON.stringify(p));copy.id='p-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);copy.name=(p.name||'Proyek')+' - Salinan';copy.updated=Date.now();copy.kartu={...p.kartu,...window.RENAI_SCOPE.dump(p.id)};await put(copy);window.RENAI_SCOPE.restore(copy.id,copy.kartu);status('Proyek berhasil diduplikasi.');}
+   if(act==='delete'){if(!await renaiConfirm('Hapus proyek “'+(p.name||'Proyek tanpa nama')+'”? Penghapusan tidak dapat dibatalkan.'))return;await del(p.id);if(localStorage.getItem(ACTIVE)===p.id){localStorage.removeItem(ACTIVE);localStorage.setItem(WORK,'blank');}status('Proyek dihapus dari perangkat.');}
    await refresh();
   }catch(e){console.error(e);status('Gagal memproses proyek: '+(e.message||'kesalahan penyimpanan'));}
  }));
+ if(/^data:image\//.test(p.thumb||'')){const v=el.querySelector('.renai-project-preview'),i=new Image();i.src=p.thumb;i.alt='';v.replaceChildren(i);v.classList.add('has-thumb')}
  return el;
 }
 async function refresh(){
@@ -62,7 +63,7 @@ async function refresh(){
  }catch(e){console.error(e);$('projectList').innerHTML='<div class="renai-project-empty">Penyimpanan proyek tidak dapat dibuka. Pastikan browser mengizinkan IndexedDB.</div>';status('Gagal membaca database proyek.');}
 }
 $('createProject').addEventListener('click',async()=>{
- const name=prompt('Nama proyek baru. Contoh: CEO - Renai Studio Identity','Proyek baru');if(!name||!name.trim())return;
+ const name=await renaiPrompt('Nama proyek baru. Contoh: CEO - Renai Studio Identity','Proyek baru');if(!name||!name.trim())return;
  const id='p-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
  try{await put({id,name:name.trim(),data:await emptySnapshot(),updated:Date.now()});localStorage.removeItem('renai-v132-object-transform');openProject(id);}
  catch(e){console.error(e);status('Proyek baru gagal dibuat: '+(e.message||''));}
@@ -251,7 +252,7 @@ const $=id=>document.getElementById(id);
       } finally { e.target.value = ''; }
     });
     $('renaiClearAllData')?.addEventListener('click', async () => {
-      if (!confirm('Hapus SEMUA proyek, foto, logo, background, tanda tangan, preferensi, dan data Renai Studio Identity dari browser ini? Buat backup terlebih dahulu jika masih diperlukan.')) return;
+      if (!await renaiConfirm('Hapus SEMUA proyek, foto, logo, background, tanda tangan, preferensi, dan data Renai Studio Identity dari browser ini? Buat backup terlebih dahulu jika masih diperlukan.')) return;
       try {
         const keys = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && (k.startsWith('renai-') || k.startsWith('renai_'))) keys.push(k); }
         keys.forEach(k => localStorage.removeItem(k));

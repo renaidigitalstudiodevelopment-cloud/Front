@@ -277,14 +277,16 @@ update();
 (()=>{
  const dbName='renai-gvtl-studio-assets-v106';let dbPromise;
  function db(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(dbName,1);req.onupgradeneeded=()=>req.result.createObjectStore('assets');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbPromise}
- async function put(key,data){try{const d=await db();await new Promise((res,rej)=>{const tx=d.transaction('assets','readwrite');tx.objectStore('assets').put(data,key);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}catch(e){console.warn('Asset storage unavailable',e)}}
- async function get(key){try{const d=await db();return await new Promise((res,rej)=>{const tx=d.transaction('assets','readonly'),q=tx.objectStore('assets').get(key);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}catch(e){return null}}
- async function del(key){try{const d=await db();d.transaction('assets','readwrite').objectStore('assets').delete(key)}catch(e){}}
+ const sk=k=>k+'@'+window.RENAI_SCOPE.pid;
+ async function put(key,data){key=sk(key);try{const d=await db();await new Promise((res,rej)=>{const tx=d.transaction('assets','readwrite');tx.objectStore('assets').put(data,key);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}catch(e){console.warn('Asset storage unavailable',e)}}
+ async function get(key){const old=key;key=sk(key);try{const d=await db();return await new Promise((res,rej)=>{const tx=d.transaction('assets','readonly'),q=tx.objectStore('assets').get(key);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}catch(e){return null}}
+ async function del(key){key=sk(key);try{const d=await db();d.transaction('assets','readwrite').objectStore('assets').delete(key)}catch(e){}}
+ async function legacy(key){try{const d=await db();return await new Promise(res=>{const t=d.transaction('assets','readwrite'),o=t.objectStore('assets'),q=o.get(key);q.onsuccess=()=>{if(q.result)o.delete(key);res(q.result||null)};q.onerror=()=>res(null)})}catch(e){return null}}
  window.renaiDeleteAsset=del;
  const map={globeUpload:'globe',frontBgUpload:'frontBg',backBgUpload:'backBg',photoUpload:'photo',logoUpload:'logo',signatureUpload:'signature',sealUpload:'seal',backEmblemUpload:'backEmblem'};
  Object.entries(map).forEach(([input,key])=>{document.getElementById(input)?.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Pilih file gambar yang valid.');e.target.value='';return;}if(key==='signature'&&f.size>8*1024*1024){alert('Ukuran gambar tanda tangan maksimal 8 MB.');e.target.value='';return;}const r=new FileReader();r.onerror=()=>{console.warn('Gagal membaca aset:',key);alert('Gambar tidak dapat dibaca. Coba pilih file lain.');};r.onload=()=>{apply(key,r.result);put(key,r.result);};r.readAsDataURL(f)});});
  const apply=(key,data)=>{if(!data)return;const $=id=>document.getElementById(id);switch(key){case'frontBg':setCardBackground('frontCard',data,'frontBgBrightness');break;case'backBg':setCardBackground('backCard',data,'backBgBrightness');break;case'globe':if($('globeImage')){$('globeImage').src=data;$('globeImage').classList.remove('hidden')}break;case'photo':$('portrait').src=data;$('portrait').classList.remove('hidden');$('photoEmpty').classList.add('hidden');break;case'logo':$('logoImage').src=data;$('logoImage').classList.remove('hidden');$('logoFallback').classList.add('hidden');break;case'signature':$('signatureImage').src=data;$('signatureImage').classList.remove('hidden');$('signaturePlaceholder').classList.add('hidden');break;case'seal':$('sealImage').src=data;$('sealImage').classList.remove('hidden');$('sealFallback').classList.add('hidden');break;case'backEmblem':$('backEmblemImage').src=data;$('backEmblemImage').classList.remove('hidden');$('backEmblemPlaceholder').classList.add('hidden');break;}};
- window.addEventListener('DOMContentLoaded',()=>{window.renaiAssetsReady=(async()=>{for(const key of Object.values(map))apply(key,await get(key));})();});
+ window.addEventListener('DOMContentLoaded',()=>{window.renaiAssetsReady=(async()=>{for(const key of Object.values(map)){let d=await get(key);if(!d&&localStorage.getItem('renai-scope-owner')===window.RENAI_SCOPE.pid){d=await legacy(key);if(d)await put(key,d)}apply(key,d)}})();});
  document.getElementById('resetDesign')?.addEventListener('click',()=>{['frontBg','backBg','globe'].forEach(del)});
 })();
 
@@ -296,11 +298,11 @@ update();
  const $=id=>document.getElementById(id);
  const button=$("clearDeviceData");
  button?.addEventListener("click",async()=>{
-   const ok=window.confirm("Hapus semua data RENAI Identity Studio yang tersimpan di perangkat ini? Nama, alamat, kontak, foto, tanda tangan, logo, background unggahan, dan pengaturan akan dihapus. Aplikasi akan kembali kosong.");
+   const ok=await renaiConfirm("Hapus semua data RENAI Identity Studio yang tersimpan di perangkat ini? Nama, alamat, kontak, foto, tanda tangan, logo, background unggahan, dan pengaturan akan dihapus. Aplikasi akan kembali kosong.");
    if(!ok)return;
    button.disabled=true;button.textContent="MENGHAPUS DATA…";
    try{
-     ["renai-gvtl-identity-studio-v104","renai-gvtl-identity-studio-v105","renai-gvtl-identity-studio-v106","renai-gvtl-identity-studio-v14","renai-gvtl-identity-studio-v14-timestamp","renai-active-project-v151","renai-project-workspace-v152","renai-v132-object-transform","renai-theme-v157"].forEach(k=>localStorage.removeItem(k));
+     ["renai-gvtl-identity-studio-v104","renai-gvtl-identity-studio-v105","renai-gvtl-identity-studio-v106","renai-gvtl-identity-studio-v14","renai-gvtl-identity-studio-v14-timestamp","renai-active-project-v151","renai-project-workspace-v152","renai-v132-object-transform","renai-theme-v157"].forEach(k=>localStorage.removeItem(k));window.RENAI_SCOPE.wipe();
      await new Promise(resolve=>{
        try{
          const req=indexedDB.open("renai-gvtl-studio-assets-v106");
@@ -538,8 +540,8 @@ update();
  $('resetLayoutControls')?.addEventListener('click',()=>{
   layout[chosen]={x:0,y:0,scale:100,fontScale:100};paint(chosen);syncControls();save();
  });
- $('resetAllLayoutControls')?.addEventListener('click',()=>{
-  if(!confirm('Reset SEMUA tata letak pada kartu depan dan belakang? Semua posisi dan ukuran objek dikembalikan ke nilai awal. Data identitas, foto, logo, dan desain latar tidak dihapus.'))return;
+ $('resetAllLayoutControls')?.addEventListener('click',async ()=>{
+  if(!await renaiConfirm('Reset SEMUA tata letak pada kartu depan dan belakang? Semua posisi dan ukuran objek dikembalikan ke nilai awal. Data identitas, foto, logo, dan desain latar tidak dihapus.'))return;
   layout={};Object.keys(targetMap).forEach(key=>{layout[key]={x:0,y:0,scale:100,fontScale:100};});
   Object.keys(targetMap).forEach(paint);
   // Reset global typography and brightness as part of the full layout reset.
