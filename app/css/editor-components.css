@@ -1,0 +1,450 @@
+/* V1.4.1 — responsive profile-photo frame ratios */
+.renai-photo-ratio-field{margin:14px 0 8px;display:grid;gap:8px}
+#frontCard .portrait-wrap{
+  width:100%;
+  height:auto;
+  max-height:none;
+  min-height:0;
+  aspect-ratio:var(--renai-portrait-ratio, 3 / 4);
+  align-self:center;
+  justify-self:start;
+  overflow:hidden;
+}
+#frontCard .portrait{
+  display:block;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  object-fit:cover;
+  object-position:center 24%;
+}
+#frontCard .photo-empty{max-width:100%;overflow-wrap:anywhere}
+@media (max-width:480px){
+  #frontCard .portrait-wrap{max-height:88%;padding:3px}
+}
+
+/* Renai Studio Identity V1.4.2 — template-specific photo geometry and card composition. */
+/* This layer intentionally loads after V1.4.0's legacy square-photo !important rules. */
+#frontCard .portrait-wrap,
+#frontCard.card-vertical .portrait-wrap {
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  flex:0 1 auto !important;
+  aspect-ratio:var(--renai-portrait-ratio, 3 / 4) !important;
+  box-sizing:border-box !important;
+  overflow:hidden !important;
+  align-self:center !important;
+}
+#frontCard .portrait-wrap .portrait,
+#frontCard .portrait-wrap img,
+#frontCard.card-vertical .portrait-wrap .portrait,
+#frontCard.card-vertical .portrait-wrap img {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  aspect-ratio:auto !important;
+  object-fit:cover !important;
+  object-position:center 24% !important;
+}
+#frontCard .photo-empty { width:100%;height:100%;display:grid;place-items:center; }
+
+/* Ten genuinely different compositions, not only color changes. */
+#frontCard.renai-tpl-01 .front-body {display:grid!important;grid-template-columns:22% minmax(0,1fr)!important;gap:2.5%!important;}
+#frontCard.renai-tpl-01 .portrait-wrap {border-radius:10px!important;border:1px solid #d8bc7c!important;}
+#frontCard.renai-tpl-02 .card-head {border-bottom:1px solid #42d6bd!important;padding-bottom:3%!important;}
+#frontCard.renai-tpl-02 .front-body {display:grid!important;grid-template-columns:29% minmax(0,1fr)!important;gap:3%!important;}
+#frontCard.renai-tpl-02 .portrait-wrap {border-radius:3px!important;border:2px solid #42d6bd!important;}
+#frontCard.renai-tpl-02 .identity {padding:2% 3%!important;background:rgba(0,30,34,.42)!important;border-left:2px solid #42d6bd!important;}
+#frontCard.renai-tpl-03 .card-head {justify-content:center!important;text-align:center!important;}
+#frontCard.renai-tpl-03 .front-body {display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:2%!important;}
+#frontCard.renai-tpl-03 .portrait-wrap {width:25%!important;max-width:25%!important;border-radius:50%!important;border:2px solid #b6a0ff!important;}
+#frontCard.renai-tpl-03 .portrait-wrap img {border-radius:50%!important;}
+#frontCard.renai-tpl-03 .identity {width:100%!important;text-align:center!important;padding:0!important;}
+#frontCard.renai-tpl-04 .front-body {display:grid!important;grid-template-columns:minmax(0,1fr) 24%!important;gap:3%!important;}
+#frontCard.renai-tpl-04 .portrait-wrap {grid-column:2;grid-row:1;border-radius:4px!important;border:2px solid #8ac9a0!important;}
+#frontCard.renai-tpl-04 .identity {grid-column:1;grid-row:1;text-align:left!important;padding:0 2% 0 0!important;}
+#frontCard.renai-tpl-05 {background:#eeeae0!important;color:#1b2024!important;border:1px solid #b69b62!important;}
+#frontCard.renai-tpl-05 .card-head {border-bottom:1px solid #b69b62!important;}
+#frontCard.renai-tpl-05 .front-body {display:grid!important;grid-template-columns:20% minmax(0,1fr)!important;gap:4%!important;}
+#frontCard.renai-tpl-05 .portrait-wrap {border-radius:2px!important;border:1px solid #9d875a!important;}
+#frontCard.renai-tpl-05 .identity {padding:0 0 0 2%!important;text-align:left!important;}
+#frontCard.renai-tpl-05 .person,#frontCard.renai-tpl-05 .meta,#frontCard.renai-tpl-05 .company strong {color:#17191b!important;}
+#frontCard.renai-tpl-06 .card-head {border-bottom:2px solid #6db4ff!important;}
+#frontCard.renai-tpl-06 .front-body {display:grid!important;grid-template-columns:31% minmax(0,1fr)!important;gap:2%!important;}
+#frontCard.renai-tpl-06 .portrait-wrap {border-radius:18px!important;border:2px solid #6db4ff!important;}
+#frontCard.renai-tpl-06 .identity {border-left:1px solid #6db4ff88!important;padding-left:3%!important;}
+#frontCard.renai-tpl-07 .front-body {display:grid!important;grid-template-columns:35% minmax(0,1fr)!important;gap:2%!important;}
+#frontCard.renai-tpl-07 .portrait-wrap {border:3px double #e0a86c!important;border-radius:2px!important;padding:3px!important;}
+#frontCard.renai-tpl-07 .identity {padding-left:2%!important;}
+#frontCard.renai-tpl-08 .front-body {display:grid!important;grid-template-columns:minmax(0,1fr) 23%!important;gap:3%!important;}
+#frontCard.renai-tpl-08 .portrait-wrap {grid-column:2;grid-row:1;border-radius:4px!important;border:1px solid #9ba8b7!important;}
+#frontCard.renai-tpl-08 .portrait-wrap img {filter:grayscale(.28) contrast(1.08)!important;}
+#frontCard.renai-tpl-08 .identity {grid-column:1;grid-row:1;text-align:left!important;padding-right:2%!important;}
+#frontCard.renai-tpl-09 .card-head {display:flex!important;align-items:center!important;justify-content:space-between!important;}
+#frontCard.renai-tpl-09 .front-body {display:grid!important;grid-template-columns:22% minmax(0,1fr)!important;gap:2%!important;}
+#frontCard.renai-tpl-09 .identity {border-left:2px solid #e4c47e!important;padding-left:3%!important;}
+#frontCard.renai-tpl-09 .renai-v155-company-stack {justify-content:flex-start!important;}
+#frontCard.renai-tpl-10 .card-head {text-align:center!important;justify-content:center!important;}
+#frontCard.renai-tpl-10 .front-body {display:flex!important;flex-direction:column!important;align-items:center!important;gap:1.5%!important;}
+#frontCard.renai-tpl-10 .portrait-wrap {width:20%!important;max-width:20%!important;border-radius:7px!important;border:2px solid #b5d2d8!important;}
+#frontCard.renai-tpl-10 .identity {width:100%!important;text-align:center!important;padding:0!important;}
+#frontCard.card-vertical.renai-tpl-03 .portrait-wrap,
+#frontCard.card-vertical.renai-tpl-10 .portrait-wrap {width:32%!important;max-width:32%!important;}
+
+/* Better controls and consistent editor navigation. */
+.renai-photo-ratio-field {padding:12px;border:1px solid rgba(110,190,205,.28);border-radius:12px;background:rgba(12,28,40,.45);}
+.renai-photo-ratio-field label {font-weight:700;letter-spacing:.04em;}
+.renai-photo-ratio-field select {width:100%;min-height:46px;}
+#renaiPrimaryNav {display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px!important;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important;}
+#renaiPrimaryNav button {min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:9px 3px!important;border-radius:12px!important;font-size:clamp(10px,2.8vw,12px)!important;line-height:1.15!important;white-space:normal!important;}
+#renaiPrimaryNav .nav-icon {font-size:18px!important;line-height:1!important;}
+#renaiPrimaryNav .nav-label {font-size:inherit!important;text-align:center!important;overflow-wrap:anywhere!important;}
+.renai-v142-guide {margin:12px 0 18px;padding:13px 15px;border:1px solid rgba(99,190,205,.25);border-radius:13px;background:rgba(12,30,42,.55);color:var(--muted,#aab6c2);font-size:13px;line-height:1.5;}
+.renai-v142-guide strong {display:block;color:var(--text,#e8eef5);margin-bottom:4px;}
+.renai-v142-template-note {margin:10px 0;padding:12px;border-radius:10px;background:rgba(30,55,70,.55);font-size:13px;line-height:1.45;}
+@media(max-width:390px){#renaiPrimaryNav{gap:2px!important;padding-left:4px!important;padding-right:4px!important;}#renaiPrimaryNav button{padding:8px 1px!important;font-size:9px!important;}}
+
+/* Distinct miniature previews in the template gallery. */
+.renai-v155-template[data-template="01"] .renai-v155-preview{background:linear-gradient(130deg,#080a0c,#30271a 58%,#090a0c)!important}
+.renai-v155-template[data-template="01"] .renai-v155-preview:after{left:10%;width:19%;background:linear-gradient(135deg,#d7b56e,#18202a)!important}
+.renai-v155-template[data-template="02"] .renai-v155-preview{background:repeating-linear-gradient(0deg,#08232a 0 5px,#10434a 6px 7px)!important;border-color:#42d6bd!important}
+.renai-v155-template[data-template="02"] .renai-v155-preview:before{border-color:#42d6bd!important;border-radius:2px!important}
+.renai-v155-template[data-template="03"] .renai-v155-preview{background:radial-gradient(circle at 50% 35%,#55427a,#171222 70%)!important}
+.renai-v155-template[data-template="03"] .renai-v155-preview:after{left:43%;width:14%;border-radius:50%!important;background:#c1aaff!important}
+.renai-v155-template[data-template="04"] .renai-v155-preview{background:linear-gradient(130deg,#061c13,#1d6042)!important}
+.renai-v155-template[data-template="04"] .renai-v155-preview:after{left:72%;width:16%;background:#9bd6ae!important}
+.renai-v155-template[data-template="05"] .renai-v155-preview{background:linear-gradient(130deg,#f2eee4,#c9c0ad)!important;border-color:#a78b56!important}
+.renai-v155-template[data-template="05"] .renai-v155-preview:before{border-color:#9b855b!important}
+.renai-v155-template[data-template="05"] .renai-v155-preview:after{background:#6b6255!important}
+.renai-v155-template[data-template="06"] .renai-v155-preview{background:linear-gradient(130deg,#071b38,#205b9a)!important;border-color:#6db4ff!important}
+.renai-v155-template[data-template="06"] .renai-v155-preview:after{width:25%;background:#8dc8ff!important}
+.renai-v155-template[data-template="07"] .renai-v155-preview{background:linear-gradient(130deg,#261207,#70431f)!important;border-color:#e0a86c!important}
+.renai-v155-template[data-template="07"] .renai-v155-preview:after{width:30%;background:#d9a16c!important}
+.renai-v155-template[data-template="08"] .renai-v155-preview{background:linear-gradient(130deg,#070a0d,#38434d)!important;border-color:#9ba8b7!important}
+.renai-v155-template[data-template="08"] .renai-v155-preview:after{left:73%;width:15%;filter:grayscale(1)!important}
+.renai-v155-template[data-template="09"] .renai-v155-preview{background:linear-gradient(130deg,#24170d,#4e3a23)!important;border-color:#e4c47e!important}
+.renai-v155-template[data-template="09"] .renai-v155-preview:before{inset:12% 7% 12% 28%!important;border-left:2px solid #e4c47e!important}
+.renai-v155-template[data-template="10"] .renai-v155-preview{background:linear-gradient(130deg,#101d23,#34515c)!important;border-color:#b5d2d8!important}
+.renai-v155-template[data-template="10"] .renai-v155-preview:after{left:42%;width:16%;height:34%;top:10%;background:#b5d2d8!important}
+/* RENAI V1.4.2 — physical CR80 geometry + card-relative visual scale.
+   Loaded last intentionally: editor controls and templates remain intact. */
+:root{
+  --renai-card-width-mm:85.60;
+  --renai-card-height-mm:53.98;
+  --renai-card-ratio:85.60 / 53.98;
+}
+.stage > .card:not(.card-vertical),
+#printRoot .stage > .card:not(.card-vertical){
+  width:min(100cqw,158.5773cqh)!important;
+  height:auto!important;
+  aspect-ratio:85.60 / 53.98!important;
+  min-width:0!important;min-height:0!important;
+  max-width:100cqw!important;max-height:100cqh!important;
+  box-sizing:border-box!important;
+  transform:none!important;
+  container-type:inline-size!important;
+  overflow:hidden!important;
+}
+.stage > .card.card-vertical{
+  aspect-ratio:53.98 / 85.60!important;
+  container-type:inline-size!important;
+}
+.stage{container-type:size!important}
+#frontCard:not(.card-vertical){border-radius:2.0cqw!important}
+#frontCard:not(.card-vertical) .logo:not([style*="width"]):not([style*="height"]),
+#frontCard:not(.card-vertical) .logo-fallback:not([style*="width"]):not([style*="height"]){
+  width:10.2cqw!important;height:10.2cqw!important;min-width:10.2cqw!important;
+  max-width:10.2cqw!important;flex:0 0 10.2cqw!important;padding:1.0cqw!important;
+  font-size:3.2cqw!important;box-sizing:border-box!important;
+}
+#frontCard:not(.card-vertical) .company-line{letter-spacing:.08em!important}
+#frontCard:not(.card-vertical) .seal:not([style*="width"]):not([style*="height"]),
+#frontCard:not(.card-vertical) .seal-img:not([style*="width"]):not([style*="height"]){
+  width:8.0cqw!important;height:8.0cqw!important;min-width:8.0cqw!important;
+  flex:0 0 8.0cqw!important;font-size:2.5cqw!important;
+}
+#frontCard:not(.card-vertical) .portrait-wrap:not([style*="width"]):not([style*="height"]){
+  width:100%!important;height:auto!important;max-height:none!important;min-height:0!important;
+  aspect-ratio:var(--renai-portrait-ratio,3 / 4)!important;padding:.8cqw!important;
+  border-radius:1.3cqw!important;align-self:center!important;
+}
+#frontCard:not(.card-vertical) .portrait-wrap img:not([style*="width"]):not([style*="height"]),
+#frontCard:not(.card-vertical) .portrait-wrap .portrait:not([style*="width"]):not([style*="height"]){
+  width:100%!important;height:100%!important;object-fit:cover!important;
+  object-position:var(--renai-photo-position,center 25%)!important;
+}
+#frontCard:not(.card-vertical) .identity{padding-right:1%!important}
+#frontCard:not(.card-vertical) .eyebrow{margin-bottom:.8cqw!important}
+#frontCard:not(.card-vertical) .signature-img:not([style*="width"]):not([style*="height"]){width:15cqw!important;height:4.2cqw!important;max-width:100%!important}
+#frontCard:not(.card-vertical) .signature-placeholder:not([style*="width"]):not([style*="height"]){width:15cqw!important;height:3.8cqw!important;font-size:3.0cqw!important}
+
+/* Reverse side: stronger detail type and a more useful QR footprint. */
+#backCard:not(.card-vertical) #qr:not([style*="width"]):not([style*="height"]){width:min(100%,15cqw)!important;padding:.7cqw!important}
+#backCard:not(.card-vertical) .emblem-slot:not([style*="width"]):not([style*="height"]){width:9cqw!important;height:9cqw!important;flex:0 0 9cqw!important}
+
+/* Vertical variants stay available, but their own typography is card-relative too. */
+#frontCard.card-vertical,#backCard.card-vertical{container-type:inline-size!important}
+#frontCard.card-vertical .logo,#frontCard.card-vertical .logo-fallback{width:11cqw!important;height:11cqw!important;min-width:11cqw!important}
+
+/* Export/print always uses the physical card dimensions; preview zoom is isolated. */
+#printRoot .print-page:not(.a4-print-page) .stage,
+#printRoot .print-page:not(.a4-print-page) .stage > .card:not(.card-vertical){
+  width:85.60mm!important;height:53.98mm!important;min-width:85.60mm!important;
+  min-height:53.98mm!important;max-width:85.60mm!important;max-height:53.98mm!important;
+  aspect-ratio:85.60 / 53.98!important;container-type:inline-size!important;
+}
+
+/* RENAI V1.4.4 — real card-relative legibility correction.
+   All type sizes below are cqw (percent of the physical card container width).
+   No millimetre clamp is used for preview text: previous mm max caps reduced text to ~8–11px. */
+#frontCard:not(.card-vertical) .card-head{padding-bottom:1.5%!important}
+#frontCard:not(.card-vertical) .logo:not([data-v14]),#frontCard:not(.card-vertical) .logo-fallback:not([data-v14]){width:15cqw!important;height:15cqw!important;min-width:15cqw!important;max-width:15cqw!important;flex:0 0 15cqw!important;padding:1cqw!important;font-size:5cqw!important}
+#frontCard:not(.card-vertical) .company strong:not([data-v14]){font-size:4.6cqw!important;line-height:1.05!important;letter-spacing:.035em!important}
+#frontCard:not(.card-vertical) .company span:not([data-v14]){font-size:2.5cqw!important;line-height:1.12!important}
+#frontCard:not(.card-vertical) .company-line:not([data-v14]){font-size:2.0cqw!important;line-height:1.1!important}
+#frontCard:not(.card-vertical) .seal:not([data-v14]),#frontCard:not(.card-vertical) .seal-img:not([data-v14]){width:10cqw!important;height:10cqw!important;flex:0 0 10cqw!important;font-size:3cqw!important}
+#frontCard:not(.card-vertical) .card-code:not([data-v14]){font-size:1.9cqw!important}
+#frontCard:not(.card-vertical) .front-body{padding-top:1.5%!important}
+#frontCard:not(.card-vertical) .portrait-wrap:not([data-v14]){width:100%!important;height:auto!important;aspect-ratio:var(--renai-portrait-ratio,3/4)!important;max-height:96%!important;min-height:0!important;padding:.6cqw!important;align-self:center!important}
+#frontCard:not(.card-vertical) .portrait-wrap img:not([data-v14]),#frontCard:not(.card-vertical) .portrait-wrap .portrait:not([data-v14]){width:100%!important;height:100%!important;object-fit:cover!important;object-position:var(--renai-photo-position,center 24%)!important}
+#frontCard:not(.card-vertical) .eyebrow:not([data-v14]){font-size:1.8cqw!important;line-height:1.1!important;margin-bottom:.6cqw!important}
+#frontCard:not(.card-vertical) .person:not([data-v14]){font-size:4.35cqw!important;line-height:1.04!important;margin:0 0 .7cqw!important;overflow-wrap:anywhere!important;letter-spacing:0!important}
+#frontCard:not(.card-vertical) .nickname:not([data-v14]){font-size:2.5cqw!important;line-height:1.1!important}
+#frontCard:not(.card-vertical) .role:not([data-v14]){font-size:2.75cqw!important;line-height:1.08!important;letter-spacing:.015em!important}
+#frontCard:not(.card-vertical) .meta:not([data-v14]){gap:1.1cqw 1.7cqw!important;font-size:2.25cqw!important;line-height:1.12!important}
+#frontCard:not(.card-vertical) .meta b:not([data-v14]){font-size:1.7cqw!important;line-height:1.1!important}
+#frontCard:not(.card-vertical) .signature-label:not([data-v14]){font-size:1.65cqw!important}
+#frontCard:not(.card-vertical) .signature-img:not([data-v14]){width:19cqw!important;height:5cqw!important;max-width:100%!important}
+#frontCard:not(.card-vertical) .signature-placeholder:not([data-v14]){width:19cqw!important;height:5cqw!important;font-size:3.2cqw!important}
+#frontCard:not(.card-vertical) .executive-stamp:not([data-v14]){font-size:1.9cqw!important;line-height:1.1!important}
+#frontCard:not(.card-vertical) .executive-stamp strong:not([data-v14]){font-size:2.6cqw!important}
+#frontCard:not(.card-vertical) .executive-stamp small:not([data-v14]){font-size:1.7cqw!important}
+#frontCard:not(.card-vertical) .front-foot:not([data-v14]){font-size:1.9cqw!important;letter-spacing:.035em!important}
+#frontCard:not(.card-vertical) .side-name:not([data-v14]){font-size:2.2cqw!important}
+#backCard:not(.card-vertical) .back-head{padding-bottom:1.5%!important}
+#backCard:not(.card-vertical) .back-title:not([data-v14]){font-size:3.7cqw!important;line-height:1.05!important;letter-spacing:.02em!important}
+#backCard:not(.card-vertical) .back-sub:not([data-v14]){font-size:2.5cqw!important;line-height:1.12!important}
+#backCard:not(.card-vertical) .card-code:not([data-v14]){font-size:1.9cqw!important}
+#backCard:not(.card-vertical) .back-main{padding-top:1.5%!important}
+#backCard:not(.card-vertical) .detail label:not([data-v14]){font-size:1.65cqw!important;line-height:1.1!important;margin-bottom:.45cqw!important;letter-spacing:.035em!important}
+#backCard:not(.card-vertical) .detail div:not([data-v14]){font-size:2.35cqw!important;line-height:1.12!important;overflow-wrap:anywhere!important;word-break:normal!important}
+#backCard:not(.card-vertical) #qr:not([data-v14]){width:min(100%,18cqw)!important;padding:.7cqw!important}
+#backCard:not(.card-vertical) .qr-caption:not([data-v14]){font-size:1.65cqw!important;line-height:1.1!important}
+#backCard:not(.card-vertical) .emblem-slot:not([data-v14]){width:12cqw!important;height:12cqw!important;flex:0 0 12cqw!important}
+#backCard:not(.card-vertical) .legal:not([data-v14]){font-size:1.9cqw!important;line-height:1.15!important}
+#backCard:not(.card-vertical) .legal strong:not([data-v14]){font-size:2.65cqw!important}
+/* Portrait layouts remain available; only raise legibility within their own geometry. */
+#frontCard.card-vertical .person:not([data-v14]){font-size:4.5cqw!important;line-height:1.05!important}
+#frontCard.card-vertical .role:not([data-v14]),#frontCard.card-vertical .nickname:not([data-v14]){font-size:2.8cqw!important}
+#frontCard.card-vertical .meta:not([data-v14]){font-size:2.5cqw!important}
+#backCard.card-vertical .detail label:not([data-v14]){font-size:2cqw!important}
+#backCard.card-vertical .detail div:not([data-v14]){font-size:2.6cqw!important}
+/* Physical export remains CR80; preview zoom does not change card-internal proportions. */
+#printRoot .print-page:not(.a4-print-page) .stage,#printRoot .print-page:not(.a4-print-page) .stage>.card:not(.card-vertical){width:85.60mm!important;height:53.98mm!important;min-width:85.60mm!important;min-height:53.98mm!important;max-width:85.60mm!important;max-height:53.98mm!important;aspect-ratio:85.60 / 53.98!important;container-type:inline-size!important}
+
+/* RENAI V1.4.5 — reference-accurate CR80 layout.
+   Card-relative cqw values follow the user's 85.60 x 53.98 mm front/back references.
+   This layer intentionally supersedes the old [data-v14] exclusions: editor metadata
+   must not silently disable the readable baseline. Manual drag/translate remains intact. */
+:root{--renai-cr80-w:85.60mm;--renai-cr80-h:53.98mm;--renai-cr80-ratio:85.60 / 53.98}
+.stage>.card:not(.card-vertical){aspect-ratio:85.60 / 53.98!important;container-type:inline-size!important;box-sizing:border-box!important;overflow:hidden!important;}
+/* FRONT: compact brand header, dominant portrait + identity, readable footer. */
+#frontCard:not(.card-vertical){padding:3.1cqw 3.0cqw 3.0cqw!important;display:flex!important;flex-direction:column!important;}
+#frontCard:not(.card-vertical) .card-head{height:19%!important;min-height:0!important;flex:0 0 19%!important;gap:2.0cqw!important;padding:0 0 1.7cqw!important;align-items:center!important;}
+#frontCard:not(.card-vertical) .logo,#frontCard:not(.card-vertical) .logo-fallback{width:11.2cqw!important;height:11.2cqw!important;min-width:11.2cqw!important;max-width:11.2cqw!important;flex:0 0 11.2cqw!important;padding:.6cqw!important;object-fit:contain!important;font-size:4.0cqw!important;box-sizing:border-box!important;}
+#frontCard:not(.card-vertical) .company{min-width:0!important;flex:1 1 auto!important;}
+#frontCard:not(.card-vertical) .company strong{font-size:3.45cqw!important;line-height:1.04!important;letter-spacing:.035em!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+#frontCard:not(.card-vertical) .company span{font-size:2.05cqw!important;line-height:1.1!important;letter-spacing:.08em!important;}
+#frontCard:not(.card-vertical) .company-line{font-size:1.45cqw!important;line-height:1.1!important;margin-top:.35cqw!important;}
+#frontCard:not(.card-vertical) .seal-wrap{gap:.9cqw!important;}
+#frontCard:not(.card-vertical) .seal,#frontCard:not(.card-vertical) .seal-img{width:8.0cqw!important;height:8.0cqw!important;min-width:8.0cqw!important;flex:0 0 8.0cqw!important;font-size:2.25cqw!important;object-fit:contain!important;}
+#frontCard:not(.card-vertical) .seal small{font-size:.9cqw!important;}
+#frontCard:not(.card-vertical) .card-code{font-size:1.55cqw!important;line-height:1.1!important;padding:.65cqw .85cqw!important;}
+#frontCard:not(.card-vertical) .front-body{height:68%!important;flex:0 0 68%!important;min-height:0!important;grid-template-columns:19% minmax(0,1fr)!important;gap:3.0cqw!important;padding:1.5cqw 0 1.0cqw!important;align-items:center!important;}
+#frontCard:not(.card-vertical) .portrait-wrap{width:100%!important;height:auto!important;max-height:100%!important;min-height:0!important;aspect-ratio:3 / 4!important;padding:.65cqw!important;align-self:center!important;box-sizing:border-box!important;}
+#frontCard:not(.card-vertical) .portrait-wrap img,#frontCard:not(.card-vertical) .portrait-wrap .portrait{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:cover!important;object-position:var(--renai-photo-position,center 24%)!important;}
+#frontCard:not(.card-vertical) .photo-empty{font-size:1.65cqw!important;line-height:1.15!important;padding:.8cqw!important;}
+#frontCard:not(.card-vertical) .identity{min-width:0!important;max-width:100%!important;padding:0!important;overflow:hidden!important;}
+#frontCard:not(.card-vertical) .eyebrow{font-size:1.65cqw!important;line-height:1.1!important;letter-spacing:.12em!important;margin:0 0 .75cqw!important;}
+#frontCard:not(.card-vertical) .person{font-size:3.25cqw!important;line-height:1.06!important;letter-spacing:0!important;margin:0 0 .85cqw!important;overflow-wrap:anywhere!important;hyphens:auto!important;}
+#frontCard:not(.card-vertical) .nickname{font-size:1.85cqw!important;line-height:1.1!important;margin:0 0 .65cqw!important;}
+#frontCard:not(.card-vertical) .role{font-size:2.35cqw!important;line-height:1.08!important;letter-spacing:.045em!important;}
+#frontCard:not(.card-vertical) .rule{margin:1.0cqw 0!important;height:.16cqw!important;}
+#frontCard:not(.card-vertical) .meta{display:flex!important;gap:1.0cqw 1.45cqw!important;font-size:1.9cqw!important;line-height:1.12!important;}
+#frontCard:not(.card-vertical) .meta>span{min-width:0!important;}
+#frontCard:not(.card-vertical) .meta b{display:block!important;font-size:1.5cqw!important;line-height:1.1!important;margin-bottom:.35cqw!important;}
+#frontCard:not(.card-vertical) .front-signature{gap:1.0cqw!important;margin-top:1.0cqw!important;}
+#frontCard:not(.card-vertical) .signature-label{font-size:1.35cqw!important;line-height:1.1!important;}
+#frontCard:not(.card-vertical) .signature-img{width:15cqw!important;height:4.0cqw!important;max-width:100%!important;}
+#frontCard:not(.card-vertical) .signature-placeholder{width:15cqw!important;height:4.0cqw!important;font-size:2.65cqw!important;}
+#frontCard:not(.card-vertical) .executive-stamp{font-size:1.35cqw!important;line-height:1.1!important;}
+#frontCard:not(.card-vertical) .executive-stamp strong{font-size:2.0cqw!important;}
+#frontCard:not(.card-vertical) .executive-stamp small{font-size:1.15cqw!important;}
+#frontCard:not(.card-vertical) .front-foot{font-size:1.45cqw!important;line-height:1.1!important;letter-spacing:.07em!important;}
+#frontCard:not(.card-vertical) .side-name{font-size:1.75cqw!important;}
+#frontCard:not(.card-vertical) .vertical-mark{font-size:1.0cqw!important;}
+/* BACK: 2-column information grid, prominent address, practical QR size. */
+#backCard:not(.card-vertical){padding:3.0cqw!important;display:flex!important;flex-direction:column!important;}
+#backCard:not(.card-vertical) .back-head{height:18%!important;flex:0 0 18%!important;min-height:0!important;padding:0 0 1.5cqw!important;align-items:center!important;}
+#backCard:not(.card-vertical) .back-title{font-size:2.65cqw!important;line-height:1.08!important;letter-spacing:.09em!important;}
+#backCard:not(.card-vertical) .back-sub{font-size:1.85cqw!important;line-height:1.1!important;margin-top:.5cqw!important;}
+#backCard:not(.card-vertical) .card-code{font-size:1.55cqw!important;}
+#backCard:not(.card-vertical) .back-main{height:63%!important;flex:0 0 63%!important;min-height:0!important;grid-template-columns:minmax(0,1fr) 19%!important;gap:2.5cqw!important;padding:1.7cqw 0 1.0cqw!important;align-items:center!important;}
+#backCard:not(.card-vertical) .details{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:1.55cqw 2.0cqw!important;align-content:center!important;min-width:0!important;}
+#backCard:not(.card-vertical) .detail{min-width:0!important;}
+#backCard:not(.card-vertical) .detail.address-detail{grid-column:1/-1!important;}
+#backCard:not(.card-vertical) .detail label{font-size:1.75cqw!important;line-height:1.08!important;margin-bottom:.45cqw!important;letter-spacing:.07em!important;}
+#backCard:not(.card-vertical) .detail div{font-size:2.05cqw!important;line-height:1.13!important;overflow-wrap:anywhere!important;word-break:normal!important;}
+#backCard:not(.card-vertical) #qr{width:min(100%,16.5cqw)!important;max-width:100%!important;padding:.65cqw!important;box-sizing:border-box!important;}
+#backCard:not(.card-vertical) .qr-caption{font-size:1.45cqw!important;line-height:1.12!important;}
+#backCard:not(.card-vertical) .back-foot{height:15%!important;min-height:0!important;gap:1.8cqw!important;padding-top:1.3cqw!important;align-items:center!important;}
+#backCard:not(.card-vertical) .emblem-slot{width:8.5cqw!important;height:8.5cqw!important;flex:0 0 8.5cqw!important;}
+#backCard:not(.card-vertical) .emblem-slot img{max-width:100%!important;max-height:100%!important;object-fit:contain!important;}
+#backCard:not(.card-vertical) .legal{font-size:1.55cqw!important;line-height:1.18!important;text-align:left!important;}
+#backCard:not(.card-vertical) .legal strong{display:block!important;font-size:2.0cqw!important;line-height:1.1!important;margin-bottom:.55cqw!important;}
+/* Portrait templates remain supported and receive their own larger, card-relative type. */
+#frontCard.card-vertical .person{font-size:4.0cqw!important;line-height:1.05!important;}
+#frontCard.card-vertical .role,#frontCard.card-vertical .nickname{font-size:2.5cqw!important;}
+#frontCard.card-vertical .meta{font-size:2.1cqw!important;}
+#backCard.card-vertical .detail label{font-size:1.9cqw!important;}
+#backCard.card-vertical .detail div{font-size:2.35cqw!important;}
+/* Print and export stay at physical CR80 dimensions, independent of preview zoom. */
+#printRoot .print-page:not(.a4-print-page){width:85.60mm!important;height:53.98mm!important;}
+#printRoot .print-page:not(.a4-print-page) .stage{width:85.60mm!important;height:53.98mm!important;}
+#printRoot .print-page:not(.a4-print-page) .stage>.card:not(.card-vertical){width:85.60mm!important;height:53.98mm!important;min-width:85.60mm!important;min-height:53.98mm!important;max-width:85.60mm!important;max-height:53.98mm!important;aspect-ratio:85.60 / 53.98!important;container-type:inline-size!important;}
+
+/* RENAI V1.4.6 — restore single-card live preview.
+   The V1.4.5 root-card display:flex!important rules overrode the .hidden class,
+   so both sides stayed visible and flex-shrank into a clipped two-column strip.
+   Keep the two card DOM nodes for editing/export, but show only the selected side. */
+.stage{
+  width:100%!important;
+  max-width:680px!important;
+  height:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  aspect-ratio:85.60 / 53.98!important;
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  margin-inline:auto!important;
+}
+.stage > #frontCard,
+.stage > #backCard{
+  flex:0 0 100%!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  max-height:100%!important;
+  aspect-ratio:85.60 / 53.98!important;
+  box-sizing:border-box!important;
+}
+.stage > #frontCard.hidden,
+.stage > #backCard.hidden{
+  display:none!important;
+}
+.stage > #frontCard:not(.hidden),
+.stage > #backCard:not(.hidden){
+  display:flex!important;
+}
+/* Do not apply the physical print dimensions to the on-screen preview. */
+@media screen{
+  main.preview .stage{
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:85.60 / 53.98!important;
+  }
+  main.preview .stage > .card{
+    width:100%!important;
+    height:100%!important;
+  }
+}
+
+html:root:not(#_) body:not(#_) #frontCard:not(#_):not(#__),html:root:not(#_) body:not(#_) #backCard:not(#_):not(#__){display:none!important}
+#renaiAppearanceStudio{display:none!important}
+#lcView{display:block!important;width:100%!important;max-width:760px;height:auto!important;aspect-ratio:1579/996;flex:none!important;margin:0 auto;border-radius:12px}
+#lcPrint{display:none}
+@media print{html:root:not(#_) body:not(#_)>*:not(#lcPrint){display:none!important}
+html:root:not(#_) body:not(#_)>#lcPrint{display:block!important}
+#lcPrint div{display:flex;align-items:center;justify-content:center;overflow:hidden;break-after:page}#lcPrint div:last-child{break-after:auto}
+#lcPrint img{width:85.6mm;height:53.98mm}}
+/* tata letak terkunci: sembunyikan kontrol geser/ukuran dan format */
+.editor-page .field:has([id^="layout"]),.editor-page .actions:has(#resetAllLayoutControls),.editor-page .actions:has(#resetAllLayoutControls)+.hint,.editor-page div:has(>#renaiSelectedStatus),.editor-page .field:has(>#cardFormat){display:none!important}
+/* ketuk kartu = layar penuh diputar; ketuk lagi = kembali */
+@media screen and (orientation:portrait){html body .preview:has(#lcView.zoom),html body .stage:has(#lcView.zoom){overflow:visible!important;position:static!important;transform:none!important;contain:none!important;z-index:auto!important}
+#lcView.zoom{position:fixed!important;z-index:99999;top:50%;left:50%;width:min(96vh,152vw)!important;max-width:none;transform:translate(-50%,-50%) rotate(90deg);box-shadow:0 0 0 100vmax #000}}
+#lcPanel,#lcPick{margin:12px 0;padding:14px;border:1px solid #8a7446;border-radius:14px;background:#111620;color:#f1e7d2;display:grid;gap:12px}
+#lcPanel h3,#lcPick h3{margin:0;color:#f2c164;font-size:14px}#lcPanel label,#lcPick label{display:grid;gap:6px;font-size:13px;color:#f1e7d2}
+#lcPanel .g2,#lcPick .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lcPanel .g3,#lcPick .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#lcPanel button,#lcPick button{min-height:46px;border:1px solid #c6a96c;border-radius:10px;background:#1b2231;color:#fff;font-weight:700}
+#lcPanel select,#lcPanel input,#lcPick input{width:100%;min-height:42px}#lcPanel :disabled,#lcPick :disabled{opacity:.4}
+#lcPick [data-t].on{outline:3px solid #35d0ff}#lcBank[hidden]{display:none}#lcBank{display:grid;gap:10px}
+html body #lcView.vert:not(.zoom){width:auto!important;aspect-ratio:996/1579!important}
+@media screen and (orientation:portrait){html body #lcView.vert.zoom{width:auto!important;height:92vh!important;aspect-ratio:996/1579!important;transform:translate(-50%,-50%)}}
+
+html body .renai-bottom-nav.renai-bottom-nav{height:auto!important;max-height:none!important;overflow:visible!important}
+html body .renai-bottom-nav.renai-bottom-nav>*{height:auto!important;min-height:56px!important;overflow:visible!important;line-height:1.25!important}
+html body .renai-bottom-nav.renai-bottom-nav span{overflow:visible!important}
+html body a.renai-back-button::before,html body a.renai-back-button::after{content:none!important}
+html body .renai-editor-projectbar{position:sticky!important;top:0;z-index:60;flex-shrink:0!important;display:flex!important;visibility:visible!important}
+html body #lcView.vert:not(.zoom){height:34vh!important}
+@media(max-width:900px){html body .app{display:flex!important;flex-direction:column!important;height:100dvh!important;overflow:clip!important}
+html body .app>*{flex-shrink:0}
+html body .app>.layout{flex:1 1 0!important;height:auto!important;min-height:0!important}}
+html,body{touch-action:pan-x pan-y}
+#rzBox{position:fixed;inset:0;z-index:100000;background:#000;display:flex;flex-direction:column;touch-action:none}
+#rzStage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;min-height:0}
+#rzStage img{max-width:100%;max-height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#rzBar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+#rzBar button{min-height:48px;border-radius:12px;border:1px solid #c6a96c;background:#111620;color:#fff;font-weight:800}
+html body label.rz-tile{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;min-height:150px!important;padding:10px!important;text-align:center!important;border:1px solid #3a4a63!important;border-radius:14px!important;background:#111a29!important;color:#eef3fa!important}
+label.rz-tile input[type=file]{position:absolute!important;inset:0;width:100%!important;height:100%!important;opacity:0!important;cursor:pointer}
+.rz-thumb{width:100%;height:92px;border-radius:10px;background:#0a101b center/contain no-repeat;display:flex;align-items:center;justify-content:center}
+.rz-thumb::after{content:'＋';font-size:30px;color:#6f86a8}.rz-tile.has .rz-thumb::after{content:''}
+.rz-tile b{font-size:13px}.rz-tile small{font-size:11px;color:#9fb0c8}
+#rzColors{margin:12px 0;padding:14px;border:1px solid #8a7446;border-radius:14px;background:#111620;color:#f1e7d2;display:grid;gap:10px}
+#rzColors h3{margin:0;font-size:14px;color:#f2c164}#rzColors>button{min-height:44px;border-radius:10px;border:1px solid #c6a96c;background:#fff;color:#000;font-weight:800}
+.rz-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+html body #rzColors .rz-row>*{height:42px!important;min-height:42px!important;width:100%!important;padding:0!important;border-radius:10px;border:2px solid #6b7a92!important;color:#fff}
+html body .preview,html body .preview .stage{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important}
+html body #lcView.vert{height:36vh!important;margin-bottom:8px!important}
+html body #renaiPwaBar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:99990;padding:12px;border-radius:14px;border:1px solid #c6a96c;background:#111620;color:#fff;font:700 14px sans-serif}
+
+/* 3.0.5: sentuhan antarmuka */
+button,.btn,.upload{touch-action:manipulation}
+button:active,.btn:active,.upload:active,.tile:active{transform:scale(.97)}
+:focus-visible{outline:2px solid #35d0ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.st-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.st-tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #24335a;background:#0c1428;color:#eef3ff}
+.st-tabs button.on{background:#2f6bff;border-color:#2f6bff}
+.st-add{width:100%;margin:6px 0 12px;min-height:44px;border:1px dashed #52d6ff;border-radius:14px;background:transparent;color:#52d6ff}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.st-grid p{grid-column:1/-1;color:#9fadd0}
+.st-item{display:flex;flex-direction:column;gap:6px;padding:10px;background:#0c1428;border:1px solid #24335a;border-radius:16px;text-align:center;color:#eef3ff;font-size:12px;min-width:0;overflow-wrap:anywhere}
+.st-item img{width:100%;height:80px;object-fit:contain}
+.st-item button{min-height:36px;border-radius:10px;border:0;background:#2f6bff;color:#fff}
+.st-item button.del{background:#3a1b2a;color:#ffb3c1}
+
+/* Tema editor 3.0.5 */
+body #renaiPrimaryNav{background:#0e1730!important;border-top:1px solid #24335a!important}
+body #renaiPrimaryNav button{border-radius:16px!important;border-color:transparent!important;background:transparent!important}
+body #renaiPrimaryNav button.active{background:#2f6bff!important;color:#fff!important}
+body #renaiPrimaryNav button.active *{color:#fff!important}
+body .renai-editor-projectbar{background:#0e1730!important;border-bottom:1px solid #24335a!important}
+body #renaiSaveNow{background:#2f6bff!important;border-color:#2f6bff!important}
+body .editor-pages{background:#070b18!important}
+body #stGal input[type=file],body .editor-pages input[type=file][hidden]{display:none!important}
+#stGal{margin-top:12px}
