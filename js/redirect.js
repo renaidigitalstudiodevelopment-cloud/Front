@@ -1,0 +1,1 @@
+(()=>{location.replace('./workspace.html'+location.hash);})();
