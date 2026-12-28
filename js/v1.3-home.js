@@ -1,8 +1,0 @@
-(()=>{'use strict';
-const target=document.getElementById('homeRecent');if(!target)return;
-const DB='renai-gvtl-projects-v151',STORE='projects',ACTIVE='renai-active-project-v151';
-function empty(){target.innerHTML='<div class="recent-empty">Belum ada proyek. Mulai buat desain pertamamu.</div>';}
-try{const req=indexedDB.open(DB,1);req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE)){empty();return;}
-const q=db.transaction(STORE,'readonly').objectStore(STORE).getAll();q.onsuccess=()=>{const rows=(q.result||[]).sort((a,b)=>(b.updated||0)-(a.updated||0)).slice(0,3);if(!rows.length){empty();return;}target.replaceChildren();
-rows.forEach(p=>{const row=document.createElement('article');row.className='recent-item';const info=document.createElement('div');const name=document.createElement('strong');name.textContent=p.name||'Proyek tanpa nama';const date=document.createElement('small');date.textContent='Terakhir diedit: '+(p.updated?new Date(p.updated).toLocaleString('id-ID'):'Waktu tidak tersedia');info.append(name,date);const a=document.createElement('a');a.href='./workspace.html';a.textContent='Lanjutkan →';a.addEventListener('click',e=>{e.preventDefault();localStorage.setItem(ACTIVE,p.id);localStorage.setItem('renai-project-workspace-v152','active');location.href='./workspace.html';});row.append(info,a);target.append(row);});};req.onerror=empty;};req.onerror=empty;}catch(_){empty();}
-})();
