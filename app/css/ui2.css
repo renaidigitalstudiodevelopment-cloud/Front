@@ -1,0 +1,37 @@
+html.rn-loading body{overflow:hidden}
+html.rn-loading body::before{content:"";position:fixed;inset:0;z-index:2147483646;background:#0a1020}
+html.rn-loading body::after{content:"Menyiapkan proyek…";position:fixed;z-index:2147483647;left:50%;top:50%;transform:translate(-50%,-50%);padding-top:56px;width:220px;text-align:center;color:#dbe6ff;font:600 15px system-ui;background:radial-gradient(circle at 50% 20px,transparent 14px,#5b8cff 15px,#5b8cff 18px,transparent 19px)}
+.rn-dialog{width:min(92vw,380px);padding:0;border:1px solid #33528f;border-radius:20px;background:linear-gradient(160deg,#16213d,#0b1122);color:#eef3ff;box-shadow:0 24px 70px #000a;font:15px/1.5 system-ui}
+.rn-dialog::backdrop{background:#03060ecc}
+.rn-dialog form{display:grid;gap:14px;padding:20px}.rn-dialog header{display:flex;align-items:center;gap:10px}.rn-dialog img{width:34px;height:34px;border-radius:9px}.rn-dialog p{margin:0}
+.rn-dialog input{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #4a6bb5;background:#080d1a;color:#fff;font-size:16px}
+.rn-dialog footer{display:flex;justify-content:flex-end;gap:10px}.rn-dialog button{min-height:44px;padding:0 20px;border-radius:12px;border:1px solid #4a6bb5;background:transparent;color:#cfe0ff;font-weight:700}
+.rn-dialog button.yes{background:linear-gradient(135deg,#2f6bff,#22c1d6);border:0;color:#fff}.rn-dialog [hidden]{display:none}
+/* kartu proyek */
+.renai-project-card{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;padding:14px!important;border-radius:22px!important;background:linear-gradient(165deg,#17223f,#0c1326)!important;border:1px solid #2b4272!important;box-shadow:0 14px 34px #0006}
+.renai-project-preview{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1579/996;border-radius:14px!important;overflow:hidden}
+.renai-project-preview.has-thumb{background:#05070d!important;display:block!important;padding:0!important}.renai-project-preview.has-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.renai-project-card-actions button{min-height:46px;border-radius:12px!important}
+.renai-open-project{background:linear-gradient(135deg,#2f6bff,#22c1d6)!important;color:#fff!important;border:0!important}
+
+/* ---- tema 3.2 ---- */
+:root{--rn-bg:#070b16;--rn-card:rgba(22,31,58,.72);--rn-line:rgba(130,160,255,.18);--rn-a:#4f7cff;--rn-b:#21d4c4}
+body{background:radial-gradient(120% 60% at 100% 0,#1a2a63 0,transparent 60%),radial-gradient(90% 50% at 0 30%,#0c3b46 0,transparent 60%),var(--rn-bg)!important;background-attachment:fixed!important;font-family:Inter,Roboto,system-ui,sans-serif!important}
+.hero,.module,.tile,.item,.renai-project-empty,.renai-home-hero,.renai-home-tile,#lcPanel,#lcPick,.editor-page .studio-section,.editor-page .company-section{background:var(--rn-card)!important;border:1px solid var(--rn-line)!important;border-radius:22px!important;box-shadow:0 16px 40px rgba(0,0,0,.35)!important}
+.tile,.item{transition:transform .18s,border-color .18s}.tile:active,.item:active{transform:scale(.97);border-color:var(--rn-b)!important}
+.btn,.hero a,button.st-open,#createProject{border-radius:14px!important;background:linear-gradient(135deg,var(--rn-a),var(--rn-b))!important;color:#fff!important;border:0!important;font-weight:700}
+.btn.secondary{background:rgba(255,255,255,.07)!important;border:1px solid var(--rn-line)!important}
+h1,h2{letter-spacing:-.02em}
+input:not([type=range]):not([type=color]):not([type=file]),select,textarea{border-radius:14px!important;background:#0b1226!important;color:#eef3ff!important;border:1px solid var(--rn-line)!important;padding:10px 12px}
+.editor-pages,aside.panel{background:#0a1020!important;color:#e8eeff!important}
+.editor-page h2,.editor-page h3{color:#dfe8ff!important}.editor-page p,.editor-page label,.editor-page .hint{color:#aab8da!important}
+.renai-bottom-nav{border-radius:22px 22px 0 0;background:rgba(10,15,32,.94)!important;backdrop-filter:blur(14px)}
+#lcPanel button,#lcPick button{border-radius:14px!important;border-color:var(--rn-line)!important}
+#lcPanel h3,#lcPick h3{color:#8fe8dc!important}#lcTexts{display:grid;gap:10px}
+button.st-open{width:100%;min-height:50px;margin-top:10px}
+.rn-sheet{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:100%;height:72vh;max-height:72vh;padding:16px;border:0;border-radius:24px 24px 0 0;background:#0d1530;color:#eef3ff;overflow:auto}
+.rn-sheet::backdrop{background:#000a}.rn-sheet header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.rn-sheet button{min-height:36px;border-radius:10px;border:1px solid var(--rn-line);background:#18234a;color:#fff;padding:0 12px}.rn-sheet input[type=search]{width:100%;margin-bottom:10px}
+.st-tabs{display:flex!important;gap:8px;overflow-x:auto;flex-wrap:nowrap!important;margin-bottom:10px}.st-tabs button{white-space:nowrap}.st-tabs button.on{background:linear-gradient(135deg,var(--rn-a),var(--rn-b))!important}
+.st-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;margin-top:10px}.st-grid[hidden],.st-tabs[hidden],.st-item[hidden]{display:none!important}
+.st-item{display:grid;gap:6px;padding:8px;border-radius:14px;background:rgba(255,255,255,.06);min-width:0}.st-item img{width:100%;height:70px;object-fit:contain}.st-item span{font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
