@@ -1,0 +1,12 @@
+# V1.4.9
+- Restore backup berfungsi di perangkat baru.
+- Menutup XSS lewat teks proyek dan tata letak tersimpan.
+- Library QR dan html2canvas disertakan lokal.
+- PWA: manifest, service worker (offline).
+- Label form dan nomor versi dirapikan.
+- Database kosong diperbaiki otomatis; proyek bisa disimpan dan dimuat.
+- Ekspor menunggu gambar selesai dimuat; kotak QR kosong tidak ikut diekspor.
+- Panah ganda dan label menu bawah diperbaiki.
+- Tombol SIMPAN di atas sekarang benar-benar menyimpan proyek baru.
+- R3: ekspor gambar dirender ulang tanpa clip GPU; warna aksen hanya untuk kartu; bilah Kembali tetap tampil; peringatan tab lama.
+- R4: penampil zoom sendiri; kotak aset dengan pratinjau; panel warna kartu; template dan warna ikut tersimpan per proyek; kartu vertikal utuh; PWA: pemberitahuan versi baru, tombol pasang, pintasan.
