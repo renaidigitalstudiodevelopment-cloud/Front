@@ -35,3 +35,13 @@ button.st-open{width:100%;min-height:50px;margin-top:10px}
 .st-tabs{display:flex!important;gap:8px;overflow-x:auto;flex-wrap:nowrap!important;margin-bottom:10px}.st-tabs button{white-space:nowrap}.st-tabs button.on{background:linear-gradient(135deg,var(--rn-a),var(--rn-b))!important}
 .st-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;margin-top:10px}.st-grid[hidden],.st-tabs[hidden],.st-item[hidden]{display:none!important}
 .st-item{display:grid;gap:6px;padding:8px;border-radius:14px;background:rgba(255,255,255,.06);min-width:0}.st-item img{width:100%;height:70px;object-fit:contain}.st-item span{font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+/* layar penuh: tanpa kotak mengambang */
+html body:not(.editor-page):has(main){padding-left:0!important;padding-right:0!important;padding-top:0!important}
+html body main.shell,html body main.renai-project-shell{width:100%!important;max-width:none!important;margin:0!important;padding:env(safe-area-inset-top) 0 104px!important;box-sizing:border-box}
+html body main>header{padding:14px 16px;margin:0!important}
+html body main>section,html body main>.hero,html body main>.module{margin:0!important;border-radius:0!important;border-width:0 0 1px!important;box-shadow:none!important;padding:20px 16px!important}
+html body main>p,html body main>footer{padding:16px}
+html body nav.renai-bottom-nav{left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;margin:0!important;transform:none!important;border-radius:0!important;border-width:1px 0 0!important}
+.module details{padding:10px 0;border-bottom:1px solid #8884}.module summary{cursor:pointer;font-weight:700}
+html body main header.top,html body main header{padding:14px 16px!important}
