@@ -652,7 +652,7 @@ function pic(c,i,x,y,w,h,r,cover){if(!i)return false;
  const s=(cover?Math.max:Math.min)(w/i.naturalWidth,h/i.naturalHeight),dw=i.naturalWidth*s,dh=i.naturalHeight*s;
  masked(c,i,[x,y,w,h],[x+(w-dw)/2,y+(h-dh)/2,dw,dh],g=>{g.beginPath();g.roundRect(x,y,w,h,r)});return true}
 function qrCanvas(url){if(!url||!window.QRCode)return null;if(qrCanvas.u!==url){const d=document.createElement('div');new QRCode(d,{text:url,width:440,height:440,correctLevel:QRCode.CorrectLevel.M});qrCanvas.u=url;qrCanvas.c=d.querySelector('canvas')}return qrCanvas.c}
-let exporting=false;
+let exporting=false,guides=[];
 function draw(cv,side,width=W,marks=false){
  const T0=TPL[tpl],kind=T0[1];V=kind==='vert';W=V?996:1579;H=V?1579:996;{const a=$('accentColor')?.value;GOLD=a&&a.toLowerCase()!=='#c4a879'?a:T0[5]||DEF.c}WHITE=T0[6]||DEF.i;if(V&&width>H*0)width=Math.round(width*W/H);
  if(CARD.accent)GOLD=CARD.accent;if(CARD.text)WHITE=CARD.text;
@@ -722,6 +722,7 @@ function draw(cv,side,width=W,marks=false){
  Object.entries(L[side]).forEach(([id,o])=>{if(o.of)paint(id,o.of)});
  Object.entries(L[side]).forEach(([id,o])=>{if(!o.st)return;list[id]={name:o.st==='text'?'Teks: '+String(o.text).slice(0,20).replace(/[<&"]/g,''):'Stiker '+(o.st==='img'?'gambar':String(o.st).replace(/[<&"]/g,'')),box:[-140,-70,280,140],home:[W/2,H/2,1]};if(o.hide)return;cur={f:o.f};c.save();c.translate(W/2+o.x,H/2+o.y);c.scale(o.s/100,o.s/100);sticker(c,o);
   if(marks&&unlocked){c.strokeStyle=id===sel?'#35d0ff':'#8888';c.lineWidth=5;c.strokeRect(-140,-70,280,140)}c.restore()});
+ if(marks&&guides.length){c.save();c.setLineDash([]);c.lineWidth=4;c.strokeStyle='#ff3ea5';for(const[axis,p]of guides){c.beginPath();if(axis){c.moveTo(0,p);c.lineTo(W,p)}else{c.moveTo(p,0);c.lineTo(p,H)}c.stroke()}c.restore()}
  return cv}
 const view=document.createElement('canvas');view.id='lcView';view.setAttribute('aria-label','Pratinjau kartu');front.parentNode.insertBefore(view,front);
 let last='';
@@ -768,14 +769,19 @@ function sync(){const s=side(),list=ITEMS[s];if(!list)return;if(!sel||!(list[sel
  panel.querySelector('[data-a=lock]').textContent=unlocked?'🔓 KUNCI TATA LETAK':'🔒 BUKA KUNCI';
  panel.querySelector('[data-a=hide]').textContent=o.hide?'TAMPILKAN':'HAPUS';
  panel.querySelectorAll('select~*,input,[data-m],[data-a]:not([data-a=lock]):not([data-a=zoom])').forEach(e=>{if(e.id!=='lcSel'&&e.id!=='lcText')e.disabled=!unlocked});
- q('lcLabel').disabled=!unlocked||!String(info()?.fn).includes('T(');
+ q('lcLabel').disabled=!unlocked||!!o.of||!String(info()?.fn).includes('T(');
+ pickBtn.hidden=!(o.of||o.st==='img');
  texts();
  view.style.touchAction=unlocked?'none':'auto'}
 function texts(){const box=q('lcTexts'),s=side(),o=L[s][sel]||{},it=ITEMS[s]?.[base()];if(box.contains(document.activeElement)&&box.dataset.sel===s+sel)return;box.dataset.sel=s+sel;box.replaceChildren();
  const add=(label,val,fn)=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=label;i.value=val??'';let fresh=true;i.oninput=()=>{if(fresh){mark();fresh=false}fn(i.value);store();redraw()};i.onblur=()=>setTimeout(texts,50);l.appendChild(i);box.appendChild(l)};
  if(o.st==='text'){add('Isi teks',o.text,x=>conf(s,sel).text=x);const f=document.createElement('select');f.innerHTML=Object.keys(FONTS).map(k=>`<option>${k}</option>`).join('');f.value=o.font||'sans';f.onchange=()=>{mark();conf(s,sel).font=f.value;store();redraw()};box.appendChild(f);return}
- (it?.texts||[]).forEach((orig,i)=>{const linked=it.field&&$(it.field)&&String(orig).toLowerCase()===v(it.field).toLowerCase()&&o.tx?.[i]==null;
+ (it?.texts||[]).forEach((orig,i)=>{const linked=!o.of&&it.field&&$(it.field)&&String(orig).toLowerCase()===v(it.field).toLowerCase()&&o.tx?.[i]==null;
   add('Teks '+(i+1)+' (kosongkan = hapus)',o.tx?.[i]??orig,x=>{if(linked){const el=$(it.field);el.value=x;el.dispatchEvent(new Event('input',{bubbles:true}))}else{const c=conf(s,sel);(c.tx||(c.tx={}))[i]=x}})})}
+const pickBtn=document.createElement('label');pickBtn.textContent='Ganti salinan dengan gambar sendiri';pickBtn.innerHTML+='<input type="file" accept="image/*">';q('lcTexts').after(pickBtn);
+pickBtn.lastChild.onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file||!unlocked)return;const s=side(),id=sel;
+ try{const bm=await createImageBitmap(file),k=Math.min(1,800/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);cv.getContext('2d').drawImage(bm,0,0,cv.width,cv.height);
+  const o=conf(s,id),home=ITEMS[s][o.of||id].home;mark();L[s][id]={x:o.of?Math.round(home[0]+o.x-W/2):o.x,y:o.of?Math.round(home[1]+o.y-H/2):o.y,s:o.s,f:100,st:'img',data:cv.toDataURL('image/png')};store();redraw()}catch(_){alert('Gambar tidak bisa dibaca.')}};
 panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,s=side();
  if(a==='newtext'){addSticker({st:'text',text:'Teks baru'});return}
  if(a==='lock'){unlocked=!unlocked;}else if(a==='zoom')window.renaiZoom(view);
@@ -783,7 +789,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
  else{mark();const o=conf(s,sel);
   if(b.dataset.m){const[x,y]=b.dataset.m.split(',').map(Number);o.x+=x;o.y+=y}
   else if(a==='center'){o.x=o.y=0}else if(a==='textreset'){delete o.tx;delete o.label}else if(a==='hide')o.hide=!o.hide;
-  else if(a==='dup'){const id=base()+'_'+Date.now();L[s][id]={...o,of:base(),x:o.x+25,y:o.y+25,hide:false};sel=id}
+  else if(a==='dup'){const id=base()+'_'+Date.now();L[s][id]={...JSON.parse(JSON.stringify(o)),x:o.x+25,y:o.y+25,hide:false};if(!o.st){L[s][id].of=base();L[s][id].tx=Object.assign({},info()?.texts,o.tx)}sel=id}
   else if(a==='reset'){if(o.of){delete L[s][sel]}else delete L[s][sel]}
   else if(a==='all'){L[s]={}}}
  store();redraw()});
@@ -791,12 +797,20 @@ q('lcSel').onchange=e=>{sel=e.target.value;redraw()};
 q('lcText').oninput=e=>{const el=$(info()?.field);if(!el)return;el.value=e.target.value;el.dispatchEvent(new Event('input',{bubbles:true}))};
 q('lcLabel').onchange=e=>{mark();conf(side(),sel).label=e.target.value||undefined;store();redraw()};
 for(const[id,k]of[['lcS','s'],['lcF','f'],['lcC','color']]){let fresh=true;q(id).oninput=e=>{if(fresh){mark();fresh=false}conf(side(),sel)[k]=k==='color'?e.target.value:Number(e.target.value);store();redraw()};q(id).onchange=()=>{fresh=true}}
+/* Garis bantu: tengah & tepi kartu, serta tengah & tepi elemen lain. */
+function snap(){const s=side(),frame=(id,o)=>{const it=ITEMS[s][o.of||id];if(!it)return null;const[hx,hy,hs]=it.home,[,,w,h]=it.box;return{c:[hx+o.x,hy+o.y],half:[w*hs*o.s/200,h*hs*o.s/200]}};
+ const me=frame(drag.id,drag.o),others=[...new Set([...Object.keys(ITEMS[s]),...Object.keys(L[s])])].filter(k=>k!==drag.id&&!conf(s,k).hide).map(k=>frame(k,conf(s,k))).filter(Boolean);
+ guides=[];if(!me)return;
+ for(const a of[0,1]){const size=a?H:W;let best=null;
+  const targets=[size/2,...others.flatMap(f=>[f.c[a]-f.half[a],f.c[a],f.c[a]+f.half[a]])];
+  for(const off of[0,-me.half[a],me.half[a]])for(const t of targets){const d=t-(me.c[a]+off),score=Math.abs(d)-(t===size/2&&!off?4:0);if(Math.abs(d)<=14&&(!best||score<best.score))best={d,t,score}}
+  if(best){drag.o[a?'y':'x']+=best.d;guides.push([a,best.t])}}}
 let drag=null;const at=e=>{const r=view.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
 view.addEventListener('pointerdown',e=>{if(!unlocked)return;const[px,py]=at(e),s=side();
  const hit=[...Object.keys(ITEMS[s]).filter(k=>!L[s][k]?.st),...Object.keys(L[s]).filter(k=>L[s][k].of||L[s][k].st)].filter(k=>{const o=conf(s,k),it=ITEMS[s][o.of||k];if(!it||o.hide)return false;const[,,w,h]=it.box,[hx,hy,hs]=it.home;return Math.abs(px-(hx+o.x))<=w*hs*o.s/200&&Math.abs(py-(hy+o.y))<=h*hs*o.s/200}).pop();
- if(!hit)return;sel=hit;mark();const o=conf(s,hit);drag={o,dx:o.x-px,dy:o.y-py};view.setPointerCapture(e.pointerId);redraw()});
-view.addEventListener('pointermove',e=>{if(!drag)return;const[px,py]=at(e);drag.o.x=Math.round(px+drag.dx);drag.o.y=Math.round(py+drag.dy);redraw()});
-for(const t of['pointerup','pointercancel'])view.addEventListener(t,()=>{if(drag){drag=null;store()}});
+ if(!hit)return;sel=hit;mark();const o=conf(s,hit);drag={o,id:hit,dx:o.x-px,dy:o.y-py};view.setPointerCapture(e.pointerId);redraw()});
+view.addEventListener('pointermove',e=>{if(!drag)return;const[px,py]=at(e);drag.o.x=Math.round(px+drag.dx);drag.o.y=Math.round(py+drag.dy);snap();redraw()});
+for(const t of['pointerup','pointercancel'])view.addEventListener(t,()=>{if(drag){drag=null;guides=[];store();redraw()}});
 view.addEventListener('click',()=>{if(!unlocked)window.renaiZoom(view)});
 const extra=document.createElement('div');extra.innerHTML=`<button type="button" class="st-open">✦ BUKA GALERI STIKER</button>`;panel.appendChild(extra);
 const sheet=document.createElement('dialog');sheet.className='rn-sheet';sheet.innerHTML=`<header><b>Galeri Stiker</b><button type="button">Tutup</button></header><input type="search" placeholder="Cari stiker…"><div></div>`;document.body.appendChild(sheet);

@@ -104,3 +104,6 @@ window.renaiGallery=(root,onPick)=>{let cur='Umum',bundled=[];
  publik().then(l=>{if(l.length){bundled=[...l,...bundled];cur=l[0].folder;draw()}});
  fetch(window.RENAI_ROOT+'app/stickers/daftar.json').then(r=>r.json()).then(l=>{bundled=[...bundled,...l.map(x=>({folder:x.folder,name:x.name,data:window.RENAI_ROOT+'app/stickers/'+x.file}))];draw()}).catch(()=>{})};
 })();
+
+;/* ukuran tampilan (halaman selain editor) */
+addEventListener('DOMContentLoaded',()=>{if(window.RENAI_SCOPE.editor)return;const v=localStorage.getItem('renai-ui-scale')||'1';document.body.style.zoom=v;const s=document.getElementById('renaiScale');if(s){s.value=v;s.onchange=()=>{localStorage.setItem('renai-ui-scale',s.value);document.body.style.zoom=s.value}}});
